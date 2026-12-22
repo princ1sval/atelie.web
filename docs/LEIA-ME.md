@@ -30,12 +30,12 @@ Os exemplos do app (peças, histórias, preços e prazos) saíram do site.
 O passo a passo está no topo de `js/dados.js`. O selo "Foto em breve" some sozinho quando a peça ganha foto.
 
 ## Pendências (antes de virar site oficial do ateliê)
-- [ ] Preço das mandalas por tamanho. Hoje o site diz "a combinar".
+- [x] Preço das mandalas e dos enfeites de porta: não há valor fixo, depende do que o cliente pedir (confirmado em 22/12/2026). O site diz "a combinar".
 - [x] Autorização dos clientes para as fotos da mandala família, da mandala pet, do chaveiro pet e do enfeite de porta (confirmada em 22/12/2026).
-- [ ] Preço e prazo dos enfeites de porta.
-- [ ] Fotos da mandala 7 Chakras e das placas decorativas.
+- [ ] Prazo das placas, dos pratinhos e dos enfeites de porta. Hoje o site diz que a Malu passa na conversa.
+- [ ] Foto da mandala 7 Chakras.
 - [ ] Confirmar com a Malu se a mandala vermelha de pontos brancos é a Terracota.
-- [ ] Confirmar o número do WhatsApp.
+- [x] Número do WhatsApp (confirmado em 22/12/2026).
 - [ ] Saber se dá para retirar a peça em Muriaé.
 - [ ] Saber se há mandala pronta para vender. Se houver, criar a seção "Pronta entrega".
 - [ ] Data e valor da próxima oficina.
