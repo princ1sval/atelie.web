@@ -24,6 +24,7 @@ Abra `http://localhost:8000`. Para rever a abertura em câmera lenta: `http://lo
 - Das respostas da Malu, em 22/12/2026: fotos, prazos, pagamento, sinal e frete.
 - A logo (flor de lótus) é a da Malu, redesenhada em vetor por cima da imagem original para ficar nítida em qualquer tamanho.
 - As fotos das mandalas foram recortadas em círculo. Onde apareciam dedos segurando a peça, a borda foi retocada copiando o desenho da própria borda. As originais estão com a Malu.
+- Na foto da seção "O ateliê", a cabeça da cachorrinha da Malu veio de outra foto dela, de pelo tosado.
 
 Os exemplos do app (peças, histórias, preços e prazos) saíram do site.
 
