@@ -16,7 +16,7 @@
    ========================================================================== */
 window.ATELIE = {
   nome: 'Malu Mandalas',
-  whatsapp: '553287103005', // 55 + DDD + número, só dígitos (confirmar com a Malu)
+  whatsapp: '553287103005', // 55 + DDD + número, só dígitos (confirmado em 22/12/2026)
 
   temas: {
     familia: 'Família',
@@ -27,7 +27,7 @@ window.ATELIE = {
     outro: 'Outro',
   },
 
-  // Tamanhos oferecidos no pedido, em cm. Preço: falta a Malu passar, então o site não estima.
+  // Tamanhos oferecidos no pedido, em cm. Preço: depende do que o cliente pedir, então o site não estima.
   tamanhos: [20, 30, 35, 40, 50],
   // Prazo de produção em dias úteis, por diâmetro (de 35 cm para cima é o mesmo)
   prazosMandala: [{ ate: 20, dias: 5 }, { ate: 30, dias: 7 }, { ate: Infinity, dias: 10 }],
@@ -36,6 +36,7 @@ window.ATELIE = {
   // ---------- OUTRAS PEÇAS (preços dos destaques do Instagram) ----------
   // aPartirDe: true = valor inicial, varia com o desenho
   // preco e prazo: só nas peças em que a Malu passou (sem preco, o site diz "valor a combinar")
+  // A ordem fecha as linhas sem buraco: 4 colunas no computador e 2 no celular (peça com duas fotos vale 2).
   outrasPecas: [
     {
       nome: 'Marca-páginas',
@@ -57,11 +58,32 @@ window.ATELIE = {
       fotos: [{ arquivo: 'chaveiro-mandala', alt: 'Chaveiro redondo com mandala vermelha, laranja e dourada em fundo preto, com pingente dourado' }],
     },
     {
+      nome: 'Chaveiros pet',
+      descricao: 'O seu bichinho pintado à mão num chaveiro redondo.',
+      preco: 55,
+      aPartirDe: true,
+      prazo: '3 dias úteis',
+      fotos: [{ arquivo: 'chaveiro-pet', alt: 'Chaveiro redondo laranja com um cachorro caramelo de língua de fora, na palma da mão' }],
+    },
+    {
       nome: 'Placas de proteção',
       descricao: 'Placa redonda com folhas, frase e cordão para pendurar.',
       preco: 34.9,
       aPartirDe: false,
-      fotos: [{ arquivo: 'placa-protecao', alt: 'Placa redonda azul com espadas-de-são-jorge, uma faca e a frase "Eu não ando só"' }],
+      fotos: [
+        { arquivo: 'placa-protecao', alt: 'Placa redonda azul com espadas-de-são-jorge, uma faca e a frase "Eu não ando só"' },
+        { arquivo: 'placa-protecao-vermelha', alt: 'Placa redonda vermelha com espadas-de-são-jorge e a frase "E quem me protege não dorme", pendurada na parede por um cordão' },
+      ],
+    },
+    {
+      nome: 'Placas decorativas',
+      descricao: 'Desenhos, flores e trechos de músicas e livros.',
+      preco: 35,
+      aPartirDe: true,
+      fotos: [
+        { arquivo: 'placa-luzes', alt: 'Placa redonda com montanhas sob um céu estrelado azul e roxo e a frase "Luzes me guiarão até em casa"' },
+        { arquivo: 'placa-flores', alt: 'Placa redonda amarela com flores do campo e a frase "O que toca a alma permanece"' },
+      ],
     },
     {
       nome: 'Pratinhos de barro',
@@ -74,24 +96,9 @@ window.ATELIE = {
       ],
     },
     {
-      nome: 'Chaveiros pet',
-      descricao: 'O seu bichinho pintado à mão num chaveiro redondo.',
-      preco: 55,
-      aPartirDe: true,
-      prazo: '3 dias úteis',
-      fotos: [{ arquivo: 'chaveiro-pet', alt: 'Chaveiro redondo laranja com um cachorro caramelo de língua de fora, na palma da mão' }],
-    },
-    {
       nome: 'Enfeites de porta',
       descricao: 'Em pinus, pintados à mão. Este é de safári, com o nome da criança.',
       fotos: [{ arquivo: 'enfeite-porta', alt: 'Enfeite de porta redondo em madeira, com zebra, leão e girafa pintados embaixo do nome da criança' }],
-    },
-    {
-      nome: 'Placas decorativas',
-      descricao: 'Desenhos, flores e trechos de músicas e livros.',
-      preco: 35,
-      aPartirDe: true,
-      tons: ['#EFE6CC', '#3E77B6', '#7E9B5B', '#D9628B'],
     },
   ],
 

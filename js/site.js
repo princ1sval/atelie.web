@@ -301,7 +301,7 @@
   if (pecas) {
     const convite = $('[data-convite]', pecas); // fica sempre por último
     const fotoPeca = (f) => `
-          <img src="${arquivoPeca(f.arquivo, 400)}" srcset="${arquivoPeca(f.arquivo, 400)} 400w, ${arquivoPeca(f.arquivo, 800)} 800w" sizes="(min-width: 1080px) 380px, 45vw" width="400" height="500" alt="${f.alt.replace(/"/g, '&quot;')}" loading="lazy" decoding="async">`;
+          <img src="${arquivoPeca(f.arquivo, 400)}" srcset="${arquivoPeca(f.arquivo, 400)} 400w, ${arquivoPeca(f.arquivo, 800)} 800w" sizes="(min-width: 1080px) 280px, 45vw" width="400" height="500" alt="${f.alt.replace(/"/g, '&quot;')}" loading="lazy" decoding="async">`;
     const desenhoPeca = (p) => `
           <span class="peca__desenho"><img src="${ilustrar(p.tons, p.nome)}" width="400" height="400" alt="" decoding="async"><span class="selo-foto">Foto em breve</span></span>`;
     D.outrasPecas.forEach((p) => {

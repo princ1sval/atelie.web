@@ -412,7 +412,7 @@
 }
 
 /* ==========================================================================
-   OUTRAS PEÇAS — um mural de fotos: 2 colunas no celular, 3 no computador.
+   OUTRAS PEÇAS — um mural de fotos: 2 colunas no celular, 4 no computador.
    Peça com duas fotos ocupa duas colunas, e todas as fotos ficam do mesmo tamanho.
    ========================================================================== */
 .pecas {
@@ -442,7 +442,7 @@
 .peca__preco small { color: var(--cor-texto-suave); font-family: var(--fonte-texto); }
 .peca .link-seta, .peca-convite .link-seta { min-height: 44px; }
 .peca__pelo { display: none; } /* coluna estreita: o link fica só "Pedir" */
-/* no celular ocupa a vaga ao lado da última peça; no computador vira uma faixa embaixo de todas */
+/* ocupa a vaga ao lado da última peça */
 .peca-convite {
   align-self: start;
   aspect-ratio: 4 / 5;
@@ -450,7 +450,7 @@
   flex-direction: column;
   justify-content: center;
   gap: var(--esp-2);
-  padding: clamp(16px, 4vw, 40px);
+  padding: clamp(16px, 2.4vw, 32px);
   border-radius: var(--raio-m);
   background: var(--cor-salvia-clara);
 }
@@ -460,8 +460,7 @@
   .peca__pelo { display: inline; }
 }
 @media (min-width: 1080px) {
-  .pecas { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--esp-7) var(--vao); }
-  .peca-convite { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; aspect-ratio: auto; padding-block: var(--esp-5); }
+  .pecas { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--esp-7) var(--vao); }
 }
 
 /* ==========================================================================
