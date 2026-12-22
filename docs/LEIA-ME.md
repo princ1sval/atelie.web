@@ -20,15 +20,24 @@ Abra `http://localhost:8000`. Para rever a abertura em câmera lenta: `http://lo
 - A prévia do link (WhatsApp, Instagram) usa `assets/img/compartilhar.jpg` (1200 × 630).
 
 ## De onde vem o conteúdo
-Do perfil público @malu.mandalas, lido em 22/12/2026: peças, tamanhos e cores (posts), preços de "Outras peças" (destaques), oficinas e frases da Malu. Os exemplos do app (peças, histórias, preços e prazos) saíram do site.
+- Do perfil público @malu.mandalas, lido em 22/12/2026: peças, tamanhos e cores (posts), preços de "Outras peças" (destaques), oficinas e frases da Malu.
+- Das respostas da Malu, em 22/12/2026: fotos, prazos, pagamento, sinal e frete.
+- As fotos das mandalas foram recortadas em círculo. Onde apareciam dedos segurando a peça, a borda foi retocada copiando o desenho da própria borda. As originais estão com a Malu.
+
+Os exemplos do app (peças, histórias, preços e prazos) saíram do site.
+
+## Trocar ou incluir uma foto
+O passo a passo está no topo de `js/dados.js`. O selo "Foto em breve" some sozinho quando a peça ganha foto.
 
 ## Pendências (antes de virar site oficial do ateliê)
-- [ ] Fotos originais das peças (como trocar: comentário no topo de `js/dados.js`).
-- [ ] Preço e prazo das mandalas por tamanho. Hoje o site diz "a combinar".
+- [ ] Preço das mandalas por tamanho. Hoje o site diz "a combinar".
+- [ ] Autorização dos clientes para as fotos da mandala família, da mandala pet, do chaveiro pet e do enfeite de porta. As fotos já chegaram, mas não estão no repositório, que é público.
+- [ ] Fotos da mandala 7 Chakras e das placas decorativas.
+- [ ] Confirmar com a Malu se a mandala vermelha de pontos brancos é a Terracota.
+- [ ] Confirmar o número do WhatsApp.
+- [ ] Saber se dá para retirar a peça em Muriaé.
 - [ ] Saber se há mandala pronta para vender. Se houver, criar a seção "Pronta entrega".
-- [ ] Confirmar o número do WhatsApp e se os pedidos vão por lá ou pelo direct.
-- [ ] Confirmar pagamento, entrega e retirada (seção Dúvidas).
-- [ ] Autorização dos clientes para as peças de família e pet, e para depoimentos.
 - [ ] Data e valor da próxima oficina.
+- [ ] Autorização para usar depoimentos.
 - [ ] Tirar o `noindex` do `index.html` quando o ateliê aprovar o site.
 - [ ] Se tiver domínio próprio, trocar os endereços (item 3 acima).

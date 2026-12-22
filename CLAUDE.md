@@ -1,7 +1,7 @@
 # Site do ateliê Malu Mandalas — atelie web
 
 ## O que é
-Site de página única do ateliê **Malu Mandalas** (mandalas pintadas à mão em pontilhismo, Muriaé-MG), com as cores e as fontes do app mobile do repositório `princ1sval/atelie-mandalas-app`. O conteúdo vem do Instagram do ateliê (@malu.mandalas), não dos mocks do app. Serve como **projeto de portfólio** no site princisval.com.br.
+Site de página única do ateliê **Malu Mandalas** (mandalas pintadas à mão em pontilhismo, Muriaé-MG), com as cores e as fontes do app mobile do repositório `princ1sval/atelie-mandalas-app`. O conteúdo vem do Instagram do ateliê (@malu.mandalas) e das respostas e fotos da Malu, não dos mocks do app. Serve como **projeto de portfólio** no site princisval.com.br.
 Desenvolvido por João Pedro (Princípio Web), no mesmo padrão do site psico-web.
 
 ## Stack e restrições
@@ -20,7 +20,7 @@ atelie.web/
 ├─ wrangler.jsonc · .assetsignore      ← publicação no Cloudflare
 ├─ css/  base.css (tokens, reset, tipografia, botões) · menu.css · secoes.css
 ├─ js/   abertura.js · menu.js · dados.js (catálogo) · site.js
-├─ assets/ fonts/ · img/ (mandalas em WebP 400/800 + compartilhar.jpg)
+├─ assets/ fonts/ · img/ (mandalas/ e pecas/ em WebP 400/800 · atelie/ · compartilhar.jpg)
 └─ docs/ LEIA-ME.md
 ```
 
@@ -33,9 +33,10 @@ atelie.web/
 
 ## Conteúdo
 - Peças do portfólio, "Outras peças" e preços ficam em `js/dados.js`; o texto das oficinas, no `index.html`. **Nunca invente** peças, preços, prazos ou informações do ateliê.
-- Mandala ainda **não tem preço nem prazo**: o site diz "a combinar" até a Malu passar.
-- Peça sem foto ganha uma ilustração (`tons`) e o selo "Foto em breve". Para pôr a foto, gere `<nome>-400.webp` e `<nome>-800.webp` e preencha `foto` e `descricaoImagem`.
-- Fotos de encomendas (pessoas, pets, homenagens) e depoimentos só com autorização dos clientes. Link para o post só quando ele não mostra nem marca cliente.
+- Mandala ainda **não tem preço**: o site diz "a combinar" até a Malu passar. Os prazos dela estão em `js/dados.js` (`prazosMandala` e `prazo` de cada peça) e na seção Dúvidas: ao mudar um, mude o outro.
+- Condições confirmadas pela Malu: Pix ou cartão, sinal de 50% para começar, frete por conta do cliente, pedido pelo WhatsApp.
+- Peça sem foto ganha uma ilustração (`tons`) e o selo "Foto em breve". Para pôr a foto, gere `<nome>-400.webp` e `<nome>-800.webp` e preencha `foto` e `descricaoImagem` (nas outras peças, `fotos`).
+- Fotos de encomendas (pessoas, pets, homenagens, nome de cliente) e depoimentos só com autorização dos clientes. O repositório é público: sem autorização, a foto também não entra no Git. Link para o post só quando ele não mostra nem marca cliente.
 
 ## Definição de pronto
 - HTML semântico: um `<h1>`, hierarquia de títulos, `header`/`main`/`section`/`footer`, link "pular para o conteúdo".
