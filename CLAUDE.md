@@ -25,9 +25,10 @@ atelie.web/
 ```
 
 ## Abertura e menu
-- **Abertura "a mandala é pintada ponto a ponto"** (1,8 s): os pontos aparecem do centro para fora, o nome surge, a cortina creme abre num círculo de borda pontilhada e a mandala pousa no logo do menu (FLIP). Mesma estrutura do kit do beija-flor do psico-web: trecho 1 e 2 inline no `<head>`, camada `#abertura` no começo do `<body>`, `js/abertura.js`.
+- **Abertura "a flor de lótus é pintada ponto a ponto"** (1,8 s): a logo da Malu nasce em botão, é pintada em pontinhos enquanto as pétalas se abrem, os pontos viram a linha da logo, o nome surge, a cortina creme abre num círculo de borda pontilhada e a flor pousa no logo do menu (FLIP). Mesma estrutura do kit do beija-flor do psico-web: trecho 1 e 2 inline no `<head>`, camada `#abertura` no começo do `<body>`, `js/abertura.js`.
 - Roda em **toda visita** (como no psico-web); `?intro` força; `?intro=0.25` = câmera lenta; não roda com reduzir movimento, com link de seção (`#duvidas`) ou em aba de segundo plano; clique/toque/rolagem/tecla pula; se o JS quebrar, o CSS remove a camada aos 4 s.
-- Atributos: `data-abertura-logo` (SVG do logo, destino do pouso), `data-abertura-sobe` (sobem quando o círculo passa), `data-menu`, `data-menu-flip`, `data-menu-flip="fim"`.
+- **Logo da Malu**: uma pétala só, girada nove vezes, no SVG do menu. A abertura e o rodapé copiam dali. O ícone da aba (`favicon.svg` e `favicon-32.png`) usa cinco pétalas, porque em 16 px as nove viram um borrão. Ao trocar um ícone, aumente o `?v=` nos links do `<head>` (`index.html` e `404.html`).
+- Atributos: `data-abertura-logo` (SVG do logo, destino do pouso), `data-abertura-painel` (painel verde: em cima dele a flor voa em creme), `data-abertura-sobe` (sobem quando o círculo passa), `data-menu`, `data-menu-flip`, `data-menu-flip="fim"`.
 - Ajustes: constantes `T` e `M` em `abertura.js`; variáveis `--ab-*` (cortina) e `--menu-*` (menu). **Não mude tempos e medidas sem perguntar.**
 - Menu em pílula ao rolar: o mesmo do psico-web, com um pontinho embaixo do link da seção atual.
 

@@ -26,15 +26,13 @@
     --ab-cortina: #F5F1E3;   /* cor da cortina (creme do app) */
     --ab-pontilho: #8E9C78;  /* pontinhos da borda do círculo que abre (sálvia) */
     --ab-nome: #2E3127;      /* cor do nome */
+    --ab-lotus: #6E5738;     /* cor da flor (= --cor-logo, o marrom da logo da Malu) */
+    --ab-claro: #F6F2DF;     /* cor da flor em cima do painel verde */
+    --ab-folha: #8E9C78;     /* pontinhos sálvia nas pontas das pétalas */
     --ab-fonte-nome: "Fraunces", Georgia, "Times New Roman", serif;
     --ab-tamanho-nome: clamp(2.2rem, 1.6rem + 3vw, 4rem);
     --ab-espera: 4s;         /* rede de segurança: se o JS falhar, a camada some sozinha depois disso */
   }
-
-  /* Cores dos pontos da mandala: servem para o logo do menu e para a mandala da abertura */
-  .ml-centro, .ml-a3 { fill: #5A3A2B; }
-  .ml-a1, .ml-x1 { fill: #8E9C78; }
-  .ml-a2, .ml-x2 { fill: #56634A; }
 
   #abertura { display: none; }
 
@@ -62,9 +60,12 @@
     letter-spacing: -.01em;
     opacity: 0;
   }
-  .ab-mandala { will-change: transform; }
+  .ab-lotus { will-change: transform; fill: var(--ab-lotus); }
+  .ab-traco { fill: none; stroke: var(--ab-lotus); stroke-miterlimit: 8; }
+  .ab-traco--claro { stroke: var(--ab-claro); }
+  .ab-halo { fill: var(--ab-folha); }
 
-  /* O logo do menu já ocupa o lugar, invisível, até a mandala pousar nele */
+  /* O logo do menu já ocupa o lugar, invisível, até a flor pousar nele */
   html.intro [data-abertura-logo] {
     visibility: hidden;
     animation: ab-logo-volta .35s ease-out var(--ab-espera) forwards;
@@ -101,9 +102,9 @@
   <meta property="og:image:alt" content="Malu Mandalas: mandala Sol e Lua pintada em pontilhismo sobre fundo verde-sálvia">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">
+  <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/menu.css">
   <link rel="stylesheet" href="css/secoes.css">
@@ -132,7 +133,7 @@
       <path class="ab-cortina" data-cortina/>
       <circle class="ab-borda" r="0"/>
       <text class="ab-nome" text-anchor="middle" dominant-baseline="central">Malu Mandalas</text>
-      <g class="ab-mandala" transform="translate(-999 -999)"></g>
+      <g class="ab-lotus" transform="translate(-999 -999)"></g>
     </svg>
   </div>
 
@@ -159,17 +160,24 @@
   <a class="pular-link" href="#conteudo">Pular para o conteúdo</a>
 
   <!-- MENU — data-menu no <header>; data-menu-flip nas peças que deslizam;
-       data-abertura-logo no SVG onde a mandala pousa; data-abertura-sobe no que sobe quando a cortina abre -->
+       data-abertura-logo no SVG onde a flor pousa; data-abertura-sobe no que sobe quando a cortina abre;
+       data-abertura-painel no painel verde do início (em cima dele a flor voa em creme) -->
   <header class="menu" data-menu>
     <div class="menu__contorno" aria-hidden="true"></div>
     <div class="menu__fundo" aria-hidden="true"></div>
     <div class="menu__barra">
       <a class="menu__marca" href="#inicio" data-menu-flip aria-label="Malu Mandalas, início">
-        <svg class="menu__logo" data-abertura-logo viewBox="0 0 100 100" overflow="visible" aria-hidden="true" focusable="false">
-          <circle class="ml-centro" cx="50" cy="50" r="7"/>
-          <circle class="ml-a1" cx="50" cy="34" r="3.6"/><circle class="ml-a1" cx="61.31" cy="38.69" r="3.6"/><circle class="ml-a1" cx="66" cy="50" r="3.6"/><circle class="ml-a1" cx="61.31" cy="61.31" r="3.6"/><circle class="ml-a1" cx="50" cy="66" r="3.6"/><circle class="ml-a1" cx="38.69" cy="61.31" r="3.6"/><circle class="ml-a1" cx="34" cy="50" r="3.6"/><circle class="ml-a1" cx="38.69" cy="38.69" r="3.6"/>
-          <circle class="ml-a2" cx="60.91" cy="23.67" r="5.4"/><circle class="ml-a2" cx="76.33" cy="39.09" r="5.4"/><circle class="ml-a2" cx="76.33" cy="60.91" r="5.4"/><circle class="ml-a2" cx="60.91" cy="76.33" r="5.4"/><circle class="ml-a2" cx="39.09" cy="76.33" r="5.4"/><circle class="ml-a2" cx="23.67" cy="60.91" r="5.4"/><circle class="ml-a2" cx="23.67" cy="39.09" r="5.4"/><circle class="ml-a2" cx="39.09" cy="23.67" r="5.4"/>
-          <circle class="ml-a3" cx="50" cy="8" r="2.7"/><circle class="ml-a3" cx="66.07" cy="11.2" r="2.7"/><circle class="ml-a3" cx="79.7" cy="20.3" r="2.7"/><circle class="ml-a3" cx="88.8" cy="33.93" r="2.7"/><circle class="ml-a3" cx="92" cy="50" r="2.7"/><circle class="ml-a3" cx="88.8" cy="66.07" r="2.7"/><circle class="ml-a3" cx="79.7" cy="79.7" r="2.7"/><circle class="ml-a3" cx="66.07" cy="88.8" r="2.7"/><circle class="ml-a3" cx="50" cy="92" r="2.7"/><circle class="ml-a3" cx="33.93" cy="88.8" r="2.7"/><circle class="ml-a3" cx="20.3" cy="79.7" r="2.7"/><circle class="ml-a3" cx="11.2" cy="66.07" r="2.7"/><circle class="ml-a3" cx="8" cy="50" r="2.7"/><circle class="ml-a3" cx="11.2" cy="33.93" r="2.7"/><circle class="ml-a3" cx="20.3" cy="20.3" r="2.7"/><circle class="ml-a3" cx="33.93" cy="11.2" r="2.7"/>
+        <!-- logo da Malu: uma pétala só, girada nove vezes em volta da base (50, 49.5) -->
+        <svg class="lotus menu__logo" data-abertura-logo viewBox="0 0 100 60" aria-hidden="true" focusable="false">
+          <path d="M50 49.5C63.73 35.79 60.36 17.02 50 2.5C39.64 17.02 36.27 35.79 50 49.5Z" transform="rotate(-90 50 49.5)"/>
+          <path d="M50 49.5C63.73 35.79 60.36 17.02 50 2.5C39.64 17.02 36.27 35.79 50 49.5Z" transform="rotate(-61.3 50 49.5)"/>
+          <path d="M50 49.5C63.73 35.79 60.36 17.02 50 2.5C39.64 17.02 36.27 35.79 50 49.5Z" transform="rotate(-45 50 49.5)"/>
+          <path d="M50 49.5C63.73 35.79 60.36 17.02 50 2.5C39.64 17.02 36.27 35.79 50 49.5Z" transform="rotate(-20 50 49.5)"/>
+          <path d="M50 49.5C63.73 35.79 60.36 17.02 50 2.5C39.64 17.02 36.27 35.79 50 49.5Z" transform="rotate(1.2 50 49.5)"/>
+          <path d="M50 49.5C63.73 35.79 60.36 17.02 50 2.5C39.64 17.02 36.27 35.79 50 49.5Z" transform="rotate(20 50 49.5)"/>
+          <path d="M50 49.5C63.73 35.79 60.36 17.02 50 2.5C39.64 17.02 36.27 35.79 50 49.5Z" transform="rotate(45 50 49.5)"/>
+          <path d="M50 49.5C63.73 35.79 60.36 17.02 50 2.5C39.64 17.02 36.27 35.79 50 49.5Z" transform="rotate(61.3 50 49.5)"/>
+          <path d="M50 49.5C63.73 35.79 60.36 17.02 50 2.5C39.64 17.02 36.27 35.79 50 49.5Z" transform="rotate(90 50 49.5)"/>
         </svg>
         <span class="menu__nome" data-abertura-sobe>Malu Mandalas</span>
       </a>
@@ -194,7 +202,7 @@
     <!-- ===================== INÍCIO ===================== -->
     <section id="inicio" class="inicio" aria-labelledby="inicio-titulo">
       <div class="container">
-        <div class="inicio__cartao">
+        <div class="inicio__cartao" data-abertura-painel>
           <img class="inicio__decoracao" src="assets/img/mandalas/mandala-decorativa-800.webp" width="800" height="800" alt="" aria-hidden="true" decoding="async">
           <div class="inicio__texto">
             <p class="inicio__boas-vindas" data-abertura-sobe>seja bem-vindo ao</p>
@@ -572,7 +580,7 @@
   <footer class="rodape">
     <div class="container rodape__grade">
       <div class="rodape__marca">
-        <svg class="rodape__logo" viewBox="0 0 100 100" aria-hidden="true" focusable="false" data-copia-logo></svg>
+        <svg class="lotus rodape__logo" viewBox="0 0 100 60" aria-hidden="true" focusable="false" data-copia-logo></svg>
         <div>
           <p class="rodape__nome">Malu Mandalas</p>
           <p>Mandalas artesanais em pontilhismo</p>

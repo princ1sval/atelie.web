@@ -1,42 +1,54 @@
 /* ==========================================================================
-   ABERTURA — "a mandala é pintada ponto a ponto e abre o ateliê"
+   ABERTURA — "a flor de lótus da Malu é pintada ponto a ponto e abre o ateliê"
    --------------------------------------------------------------------------
    Mesma estrutura do kit do beija-flor (psico-web): só roda quando o script
    do <head> pôs a classe .intro no <html>; tudo é calculado pelo relógio, num
    único laço de requestAnimationFrame.
-   1. PINTURA: os pontos da mandala aparecem do centro para fora, um a um.
-   2. NOME: "Malu Mandalas" surge embaixo dela.
-   3. ABERTURA: a cortina creme se abre num círculo de borda pontilhada,
-      a partir do centro da mandala, e o site aparece.
-   4. POUSO: a mandala encolhe, gira e pousa no logo do menu (FLIP).
+   1. PINTURA: a flor nasce em botão e é pintada ponto a ponto, da base para as
+      pontas, enquanto as pétalas se abrem.
+   2. TRAÇO: os pontos se ligam e viram a linha da logo.
+   3. NOME: "Malu Mandalas" surge embaixo dela.
+   4. ABERTURA: a cortina creme se abre num círculo de borda pontilhada,
+      a partir do centro da flor, e o site aparece.
+   5. POUSO: a flor encolhe e pousa no logo do menu (FLIP).
    ========================================================================== */
 (() => {
   'use strict';
 
   /* ---------- AJUSTES: tempos (segundos, contados do início) ------------- */
   const T = {
-    pinta:      0.04,  // 1. primeiro ponto (o centro)
+    pinta:      0.04,  // 1. primeiro ponto (perto da base)
     pintaFim:   0.72,  //    último ponto começa a aparecer
     ponto:      0.22,  //    cada ponto "brota" em 0,22 s (com overshoot)
-    nome:       0.30,  // 2. o nome começa a surgir…
+    flor:       0.08,  //    o botão começa a se abrir…
+    florFim:    0.93,  //    …e a flor está aberta
+    traco:      0.48,  // 2. a linha começa a ligar os pontos…
+    tracoFim:   0.90,  //    …e chega às pontas
+    funde:      0.06,  //    cada ponto some em 0,06 s quando a linha passa por ele
+    haloSai:    0.24,  //    os pontinhos das pontas somem em 0,24 s, no começo do voo
+    nome:       0.30,  // 3. o nome começa a surgir…
     nomeFim:    0.68,  //    …e termina
     nomeSai:    0.86,  //    o nome some até T.voo
-    voo:        0.95,  // 3–4. a cortina começa a abrir e a mandala decola
+    voo:        0.95,  // 4–5. a cortina começa a abrir e a flor decola
     abreFim:    1.62,  //    cortina totalmente aberta
-    fim:        1.80,  //    fim = duração total (a mandala chega ao logo)
+    fim:        1.80,  //    fim = duração total (a flor chega ao logo)
     pular:      0.15,  // saída rápida ao clicar, tocar, rolar ou teclar
     fonte:      0.60,  // espera máxima pela fonte do nome antes de começar
   };
 
   /* ---------- AJUSTES: medidas -------------------------------------------- */
   const M = {
-    mandala:  [150, 0.42, 280], // tamanho: clamp(150px, 42vmin, 280px)
-    centroY:  0.42,  // altura do centro da mandala (fração da altura da tela)
-    giro:     -45,   // graus: a mandala termina de girar até 0 no pouso
-    nome:     44,    // px entre a mandala e o nome
+    flor:     [200, 0.6, 360], // largura: clamp(200px, 60vmin, 360px)
+    centroY:  0.42,  // altura do centro da flor (fração da altura da tela)
+    botao:    0.12,  // a flor começa em botão, com 12% do ângulo de cada pétala
+    lado:     15,    // pontos em cada lado da pétala
+    miolo:    2.4,   // raio do ponto central (a flor tem 100 de largura)
+    ponto:    [0.5, 1.5], // raio dos outros pontos: da base à ponta da pétala
+    traco:    1.3,   // espessura da linha, igual à da logo original (no voo, vai até a do menu)
+    nome:     44,    // px entre a flor e o nome
     sobe:     14,    // px que os elementos do topo sobem ao serem revelados
     pontilho: 9,     // px entre os pontos da borda da cortina
-    pulso:    1.12,  // o logo "respira" ao receber a mandala
+    pulso:    1.12,  // o logo "respira" ao receber a flor
   };
 
   /* ---------- Curvas de aceleração (as mesmas do CSS) --------------------- */
@@ -44,6 +56,7 @@
     entrada: [0.16, 1, 0.3, 1],
     meio:    [0.65, 0, 0.35, 1],
     pouso:   [0.34, 1.56, 0.64, 1],
+    flor:    [0.5, 0, 0.25, 1.2],
   };
 
   /* ======================================================================== */
@@ -78,7 +91,7 @@
       return Y(s);
     };
   }
-  const E = { entrada: curva(CURVA.entrada), meio: curva(CURVA.meio), pouso: curva(CURVA.pouso) };
+  const E = { entrada: curva(CURVA.entrada), meio: curva(CURVA.meio), pouso: curva(CURVA.pouso), flor: curva(CURVA.flor) };
 
   // Bézier quadrática
   const bq = (a, c, b, u) => {
@@ -97,59 +110,95 @@
   const molde = camada ? camada.cloneNode(true) : null; // para "rever animação"
   let el = {};          // elementos da camada
   let logo = null;      // logo real do menu
+  let painel = null;    // painel verde do topo (a flor fica creme em cima dele)
   let estado = 'parado';
   let raf = 0, t0 = 0;
   let W = 0, H = 0, tam = 0, centro = [0, 0], raioMax = 0, alvo = null, controle = null;
-  let pontos = [], sobem = [], ultimoD = '';
+  let caixa = { w: 100, h: 60 }, base = { x: 50, y: 49.5 }, alcance = 60; // medidas do desenho do logo
+  let petalas = [], pontos = [], sobem = [], ultimoD = '';
+  let aberta = -1; // última abertura das pétalas desenhada
   let rolagemInicial = 0;
 
-  /* ---------- Montagem da mandala (copia os pontos do logo) --------------- */
-  // Os pontos do logo são a mandala que pousa; os "extras" (anéis finos) só existem
-  // na abertura e somem durante o voo, porque no tamanho do logo seriam poeira.
-  function anel(R, n, r, offset, classe) {
-    const lista = [];
-    for (let i = 0; i < n; i++) {
-      const a = ((-90 + offset + (360 * i) / n) * Math.PI) / 180;
-      const c = document.createElementNS(SVG, 'circle');
-      c.setAttribute('class', classe);
-      c.setAttribute('cx', r2(50 + R * Math.cos(a)));
-      c.setAttribute('cy', r2(50 + R * Math.sin(a)));
-      c.setAttribute('r', r);
-      lista.push(c);
-    }
-    return lista;
+  /* ---------- Montagem da flor (copia as pétalas do logo) ------------------ */
+  // O logo é uma pétala só, girada em volta da base. Aqui cada pétala aparece duas
+  // vezes: em pontos (a pintura) e em linha (a logo). Os três pontinhos que saem de
+  // cada ponta só existem na abertura e somem durante o voo.
+  function novo(nome, atributos, pai) {
+    const e = document.createElementNS(SVG, nome);
+    Object.keys(atributos).forEach((k) => e.setAttribute(k, atributos[k]));
+    if (pai) pai.append(e);
+    return e;
   }
-  function montarMandala() {
-    const g = el.mandala;
+  function montarFlor() {
+    const g = el.flor;
     g.textContent = '';
-    const extras = document.createElementNS(SVG, 'g');
-    extras.setAttribute('class', 'ab-extras');
-    [...anel(22, 16, 1.5, 11.25, 'ml-x1'), ...anel(35.5, 16, 1.7, 11.25, 'ml-x1'), ...anel(49, 32, 1.5, 5.625, 'ml-x2')]
-      .forEach((c) => extras.append(c));
-    g.append(extras);
-    if (logo) logo.querySelectorAll('circle').forEach((c) => g.append(c.cloneNode()));
-    el.extras = extras;
-    // ordem da pintura: do centro para fora; em cada anel, em volta, a partir do topo
-    pontos = [...g.querySelectorAll('circle')].map((c) => {
-      const x = +c.getAttribute('cx') - 50, y = +c.getAttribute('cy') - 50;
-      const d = Math.hypot(x, y) / 50;
-      const giro = ((Math.atan2(y, x) * 180) / Math.PI + 90 + 360) % 360 / 360;
-      const r = +c.getAttribute('r');
-      c.setAttribute('r', 0);
-      return { c, r, t: mistura(T.pinta, T.pintaFim, 0.82 * Math.pow(d, 0.9) + 0.18 * giro * Math.min(1, d * 4)), ultimo: -1 };
+    petalas = [];
+    pontos = [];
+    const moldes = logo ? [...logo.querySelectorAll('path')] : [];
+    if (!moldes.length) return;
+    const vb = logo.viewBox.baseVal;
+    caixa = { w: vb.width, h: vb.height };
+    base = moldes[0].getPointAtLength(0);
+    // a linha é revelada por um círculo que cresce a partir da base
+    const recorte = novo('clipPath', { id: 'ab-onda' }, g);
+    el.onda = novo('circle', { cx: base.x, cy: base.y, r: 0 }, recorte);
+    el.halo = novo('g', { class: 'ab-halo' }, g);
+    el.traco = novo('g', { class: 'ab-traco', 'clip-path': 'url(#ab-onda)' }, g);
+    const pintura = novo('g', {}, g);
+    // tudo começa no ponto central
+    pontos.push({ c: novo('circle', { cx: base.x, cy: base.y, r: 0 }, pintura), r: M.miolo, d: 0, some: true, t: T.pinta, ultimo: -1 });
+
+    moldes.forEach((molde) => {
+      const giro = molde.transform.baseVal.numberOfItems ? molde.transform.baseVal.getItem(0).angle : 0;
+      const meia = molde.getTotalLength() / 2;
+      const linha = novo('path', { d: molde.getAttribute('d') }, el.traco);
+      const grupo = novo('g', {}, pintura);
+      const raios = novo('g', {}, el.halo);
+      petalas.push({ giro, partes: [linha, grupo, raios] });
+      const lateral = Math.abs(giro) / 90;
+      const pontoEm = (x, y, r, u, pai) => {
+        const d = Math.hypot(x - base.x, y - base.y);
+        pontos.push({
+          c: novo('circle', { cx: r2(x), cy: r2(y), r: 0 }, pai), r, d, some: pai === grupo,
+          // da base para as pontas e, em cada altura, da pétala do meio para as de fora
+          t: mistura(T.pinta, T.pintaFim, 0.8 * Math.pow(u, 1.4) + 0.2 * lateral * Math.min(1, u * 3)), ultimo: -1,
+        });
+      };
+      for (let i = 1; i <= M.lado; i++) {
+        const u = i / M.lado;
+        const p = molde.getPointAtLength(meia * u);
+        const r = r2(mistura(M.ponto[0], M.ponto[1], u));
+        pontoEm(p.x, p.y, r, u, grupo);
+        if (i < M.lado) pontoEm(2 * base.x - p.x, p.y, r, u, grupo); // o outro lado é espelhado
+        else [1.3, 1, 0.7].forEach((raio, n) => pontoEm(p.x, p.y - [5.4, 9, 12][n], raio, 1, raios));
+      }
+      alcance = Math.max(...pontos.filter((p) => p.some).map((p) => p.d)) + 4;
     });
+    montarClara(moldes);
+  }
+  // Marrom não se lê em cima do painel verde. Uma cópia creme da flor voa junto e só
+  // aparece onde há painel à mostra: dentro do círculo que abre e dentro do painel.
+  function montarClara(moldes) {
+    painel = document.querySelector('[data-abertura-painel]');
+    if (!painel) return;
+    const fora = novo('g', { 'clip-path': 'url(#ab-painel)' });
+    const meio = novo('g', { 'clip-path': 'url(#ab-circulo)' }, fora);
+    el.janela = novo('rect', {}, novo('clipPath', { id: 'ab-painel' }, fora));
+    el.circulo = novo('circle', { r: 0 }, novo('clipPath', { id: 'ab-circulo' }, fora));
+    el.clara = novo('g', { class: 'ab-traco ab-traco--claro' }, meio);
+    moldes.forEach((molde) => el.clara.append(molde.cloneNode()));
+    el.flor.after(fora);
   }
 
   /* ---------- Geometria do instante t --------------------------------------- */
-  function mandalaEm(t) {
-    const giro = M.giro * (1 - E.entrada(fase(t, 0, T.fim)));
-    const s0 = tam / 100;
+  function florEm(t) {
+    const s0 = tam / caixa.w;
     if (t <= T.voo || !alvo) {
       // respira de leve enquanto é pintada
-      return { c: centro, s: s0 * (0.96 + 0.04 * E.entrada(fase(t, 0, T.pintaFim))), r: giro };
+      return { c: centro, s: s0 * (0.96 + 0.04 * E.entrada(fase(t, 0, T.pintaFim))), k: 0 };
     }
     const k = E.meio(fase(t, T.voo, T.fim));
-    return { c: bq(centro, controle, alvo.c, k), s: mistura(s0, alvo.s, k), r: giro };
+    return { c: bq(centro, controle, alvo.c, k), s: mistura(s0, alvo.s, k), k };
   }
 
   function raioEm(t) {
@@ -158,27 +207,46 @@
 
   /* ---------- Desenho do quadro ------------------------------------------- */
   function desenhar(t) {
-    // 1. pintura, ponto a ponto
+    // 1. pintura, ponto a ponto; quando a linha passa, o ponto se funde nela
     for (const p of pontos) {
-      const k = fase(t, p.t, p.t + T.ponto);
+      const passa = p.some ? mistura(T.traco, T.tracoFim, p.d / alcance) : T.voo;
+      const k = fase(t, p.t, p.t + T.ponto) - fase(t, passa, passa + (p.some ? T.funde : T.haloSai));
       if (k === p.ultimo) continue;
       p.ultimo = k;
-      p.c.setAttribute('r', r2(p.r * E.pouso(k)));
+      p.c.setAttribute('r', r2(p.r * (k > 0 ? E.pouso(Math.min(1, k)) : 0)));
     }
-    // 4. a mandala decola e pousa no logo
-    const m = mandalaEm(t);
-    el.mandala.setAttribute('transform',
-      `translate(${r2(m.c[0])} ${r2(m.c[1])}) rotate(${r2(m.r)}) scale(${Math.round(m.s * 1e4) / 1e4}) translate(-50 -50)`);
-    const kx = fase(t, T.voo, T.voo + 0.32);
-    el.extras.style.opacity = String(1 - kx);
+    const abre = mistura(M.botao, 1, E.flor(fase(t, T.flor, T.florFim)));
+    if (abre !== aberta) {
+      aberta = abre;
+      petalas.forEach((p) => {
+        const giro = `rotate(${r2(p.giro * abre)} ${base.x} ${base.y})`;
+        p.partes.forEach((parte) => parte.setAttribute('transform', giro));
+      });
+    }
+    // 2. a linha da logo cresce da base para as pontas
+    if (el.onda) {
+      if (t < T.tracoFim) el.onda.setAttribute('r', r2(alcance * fase(t, T.traco, T.tracoFim)));
+      else if (el.traco.hasAttribute('clip-path')) el.traco.removeAttribute('clip-path');
+    }
+    // 5. a flor decola e pousa no logo
+    const m = florEm(t);
+    const lugar = `translate(${r2(m.c[0])} ${r2(m.c[1])}) scale(${Math.round(m.s * 1e4) / 1e4}) translate(${-caixa.w / 2} ${-caixa.h / 2})`;
+    const espessura = r2(mistura(M.traco, alvo ? alvo.traco : M.traco, m.k));
+    el.flor.setAttribute('transform', lugar);
+    if (el.traco) el.traco.setAttribute('stroke-width', espessura);
+    if (el.clara && t > T.voo) {
+      el.clara.setAttribute('transform', lugar);
+      el.clara.setAttribute('stroke-width', espessura);
+      el.circulo.setAttribute('r', r1(raioEm(t)));
+    }
 
-    // 2. nome
+    // 3. nome
     const entra = E.entrada(fase(t, T.nome, T.nomeFim));
     const sai = E.meio(fase(t, T.nomeSai, T.voo));
     el.nome.style.opacity = String(entra * (1 - sai));
     el.nome.setAttribute('transform', `translate(0 ${r1(10 * (1 - entra) - 8 * sai)})`);
 
-    // 3. a cortina abre num círculo de borda pontilhada
+    // 4. a cortina abre num círculo de borda pontilhada
     const raio = raioEm(t);
     desenharCortina(raio);
     el.borda.setAttribute('r', r1(raio));
@@ -226,21 +294,28 @@
   function medir() {
     W = camada.clientWidth;
     H = camada.clientHeight;
-    tam = limita(Math.min(W, H) * M.mandala[1], M.mandala[0], M.mandala[2]);
+    tam = limita(Math.min(W, H) * M.flor[1], M.flor[0], M.flor[2]);
     centro = [W / 2, H * M.centroY];
     raioMax = Math.hypot(Math.max(centro[0], W - centro[0]), Math.max(centro[1], H - centro[1])) + 24;
     el.nome.setAttribute('x', r1(W / 2));
-    el.nome.setAttribute('y', r1(centro[1] + tam / 2 + M.nome));
+    el.nome.setAttribute('y', r1(centro[1] + (tam * caixa.h) / caixa.w / 2 + M.nome));
     el.borda.setAttribute('cx', r1(centro[0]));
     el.borda.setAttribute('cy', r1(centro[1]));
     el.borda.style.strokeDasharray = `0 ${M.pontilho}`;
     const L = logo && logo.getBoundingClientRect();
     if (L && L.width > 2) {
-      const s = L.width / 100;
-      alvo = { c: [L.left + 50 * s, L.top + 50 * s], s };
+      const traco = parseFloat(getComputedStyle(logo).strokeWidth) || M.traco;
+      alvo = { c: [L.left + L.width / 2, L.top + L.height / 2], s: L.width / caixa.w, traco };
       // arco: sobe primeiro e depois vai para o lado do logo
       controle = [mistura(centro[0], alvo.c[0], 0.25), mistura(centro[1], alvo.c[1], 1.15)];
     } else alvo = null;
+    if (el.clara) {
+      const P = painel.getBoundingClientRect();
+      const medidas = { x: P.left, y: P.top, width: P.width, height: P.height, rx: parseFloat(getComputedStyle(painel).borderTopLeftRadius) || 0 };
+      Object.keys(medidas).forEach((k) => el.janela.setAttribute(k, r1(medidas[k])));
+      el.circulo.setAttribute('cx', r1(centro[0]));
+      el.circulo.setAttribute('cy', r1(centro[1]));
+    }
     medirTopo();
     ultimoD = '';
   }
@@ -257,7 +332,7 @@
       if (camada.clientWidth !== W || camada.clientHeight !== H) medir();
       if (t >= T.fim) return entregar();
       desenhar(t);
-      if (!alvo && t > T.voo) el.mandala.style.opacity = String(1 - fase(t, T.voo, T.fim));
+      if (!alvo && t > T.voo) [el.flor, el.clara].forEach((g) => { if (g) g.style.opacity = String(1 - fase(t, T.voo, T.fim)); });
       raf = requestAnimationFrame(passo);
     } catch (erro) {
       concluir();
@@ -265,7 +340,7 @@
     }
   }
 
-  // A mandala chega ao logo com o tamanho e o giro exatos; no mesmo quadro o logo real
+  // A flor chega ao logo com o tamanho e a linha exatos; no mesmo quadro o logo real
   // aparece no lugar dela e "respira" uma vez (pulso com overshoot), como um pouso.
   function entregar() {
     if (logo && logo.animate && alvo) {
@@ -312,15 +387,15 @@
     const q = (s) => camada.querySelector(s);
     logo = document.querySelector('[data-abertura-logo]');
     el = {
-      mandala: q('.ab-mandala'),
+      flor: q('.ab-lotus'),
       nome: q('.ab-nome'),
       borda: q('.ab-borda'),
       cortinas: [...camada.querySelectorAll('[data-cortina]')],
       inicial: q('.ab-inicial'),
     };
     estado = 'esperando';
-    t0 = 0; ultimoD = '';
-    montarMandala();
+    t0 = 0; ultimoD = ''; aberta = -1;
+    montarFlor();
     rolagemInicial = window.scrollY;
     ouvir(true);
     adiarSeguranca();

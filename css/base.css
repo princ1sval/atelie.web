@@ -55,6 +55,7 @@
   --cor-salvia: #8E9C78;          /* pontinhos decorativos */
   --cor-salvia-clara: #DCE3CF;    /* fundos suaves, chip ativo */
   --cor-marrom: #5A3A2B;          /* sobretítulos e citação */
+  --cor-logo: #6E5738;            /* o marrom da logo da Malu (= --ab-lotus) */
   --cor-amarelo: #F2E3A0;         /* destaques sobre fundos escuros */
   --cor-tinta: #2E3127;           /* texto */
   --cor-tinta-suave: #5E6456;     /* texto secundário (5,4:1 no creme) */
@@ -216,6 +217,18 @@ small { font-size: var(--fs-pequeno); }
   letter-spacing: var(--espaco-letra-sobretitulo);
   line-height: 1.4;
   text-transform: uppercase;
+}
+
+/* A logo da Malu (menu e rodapé). A linha é mais grossa que a do original para
+   continuar legível em tamanho pequeno. */
+.lotus {
+  display: block;
+  height: auto;
+  overflow: visible;
+  fill: none;
+  stroke: var(--cor-logo);
+  stroke-width: 2.8;
+  stroke-miterlimit: 8;
 }
 
 /* Os quatro pontinhos que diminuem, debaixo dos títulos (assinatura do app) */

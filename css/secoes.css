@@ -752,7 +752,7 @@
 }
 .rodape__grade { display: grid; gap: var(--esp-5); }
 .rodape__marca { display: flex; align-items: center; gap: var(--esp-3); }
-.rodape__logo { width: 44px; height: 44px; flex: none; }
+.rodape__logo { width: 64px; flex: none; }
 .rodape__nome { color: var(--cor-texto); font-family: var(--fonte-titulo); font-size: var(--fs-destaque); line-height: 1.2; }
 .rodape__links { display: flex; flex-wrap: wrap; gap: var(--esp-2) var(--esp-5); }
 .rodape__links a { text-decoration: none; transition: color var(--dur-rapida); }

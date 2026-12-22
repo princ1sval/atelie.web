@@ -22,6 +22,7 @@ Abra `http://localhost:8000`. Para rever a abertura em câmera lenta: `http://lo
 ## De onde vem o conteúdo
 - Do perfil público @malu.mandalas, lido em 22/12/2026: peças, tamanhos e cores (posts), preços de "Outras peças" (destaques), oficinas e frases da Malu.
 - Das respostas da Malu, em 22/12/2026: fotos, prazos, pagamento, sinal e frete.
+- A logo (flor de lótus) é a da Malu, redesenhada em vetor por cima da imagem original para ficar nítida em qualquer tamanho.
 - As fotos das mandalas foram recortadas em círculo. Onde apareciam dedos segurando a peça, a borda foi retocada copiando o desenho da própria borda. As originais estão com a Malu.
 
 Os exemplos do app (peças, histórias, preços e prazos) saíram do site.
