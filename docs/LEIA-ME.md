@@ -19,20 +19,16 @@ Abra `http://localhost:8000`. Para rever a abertura em câmera lenta: `http://lo
 - Print para o card: abra o endereço com `/#inicio` no fim (link de seção não roda a abertura), em 1280 × 800, e tire o print do topo.
 - A prévia do link (WhatsApp, Instagram) usa `assets/img/compartilhar.jpg` (1200 × 630).
 
+## De onde vem o conteúdo
+Do perfil público @malu.mandalas, lido em 22/12/2026: peças, tamanhos e cores (posts), preços de "Outras peças" (destaques), oficinas e frases da Malu. Os exemplos do app (peças, histórias, preços e prazos) saíram do site.
+
 ## Pendências (antes de virar site oficial do ateliê)
-- [ ] Trocar as ilustrações pelas fotos reais das peças (mesmos nomes de arquivo, WebP 400 e 800 px).
-- [ ] Confirmar preços da pronta entrega e a tabela de encomenda (`js/dados.js`) com a Malu.
-- [ ] Confirmar as respostas das dúvidas.
+- [ ] Fotos originais das peças (como trocar: comentário no topo de `js/dados.js`).
+- [ ] Preço e prazo das mandalas por tamanho. Hoje o site diz "a combinar".
+- [ ] Saber se há mandala pronta para vender. Se houver, criar a seção "Pronta entrega".
+- [ ] Confirmar o número do WhatsApp e se os pedidos vão por lá ou pelo direct.
+- [ ] Confirmar pagamento, entrega e retirada (seção Dúvidas).
+- [ ] Autorização dos clientes para as peças de família e pet, e para depoimentos.
+- [ ] Data e valor da próxima oficina.
 - [ ] Tirar o `noindex` do `index.html` quando o ateliê aprovar o site.
 - [ ] Se tiver domínio próprio, trocar os endereços (item 3 acima).
-
-## O que veio do app
-| App (React Native) | Site |
-|---|---|
-| Início (cartão verde, "M alu andalas") | Seção Início + Nossa história + Significado + A técnica |
-| Pronta entrega (busca por nome ou cor) | Seção Pronta entrega, com busca sem acento e "Me surpreenda" (o chacoalhar do app) |
-| Detalhe da mandala ("Tenho interesse" / "Quero uma assim" / compartilhar) | Janela de detalhe, com a imagem voando do cartão |
-| Portfólio (filtro por tema) | Seção Portfólio, com chips e animação dos cartões |
-| Encomenda (estimativa ao vivo) | Formulário que monta a mensagem e abre o WhatsApp; nada fica salvo |
-| Dúvidas (SectionList com busca) | Acordeão `<details>` com busca |
-| Meus pedidos, Perfil, login | Não entram no site: dependem do aparelho ou de conta |

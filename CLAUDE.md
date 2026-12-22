@@ -1,7 +1,7 @@
 # Site do ateliê Malu Mandalas — atelie web
 
 ## O que é
-Site de página única do ateliê **Malu Mandalas** (mandalas pintadas à mão em pontilhismo, Muriaé-MG), feito a partir do app mobile do repositório `princ1sval/atelie-mandalas-app` (mesmos textos, peças, cores, fontes e regras de preço/prazo). Serve como **projeto de portfólio** no site princisval.com.br.
+Site de página única do ateliê **Malu Mandalas** (mandalas pintadas à mão em pontilhismo, Muriaé-MG), com as cores e as fontes do app mobile do repositório `princ1sval/atelie-mandalas-app`. O conteúdo vem do Instagram do ateliê (@malu.mandalas), não dos mocks do app. Serve como **projeto de portfólio** no site princisval.com.br.
 Desenvolvido por João Pedro (Princípio Web), no mesmo padrão do site psico-web.
 
 ## Stack e restrições
@@ -32,9 +32,10 @@ atelie.web/
 - Menu em pílula ao rolar: o mesmo do psico-web, com um pontinho embaixo do link da seção atual.
 
 ## Conteúdo
-- Peças, preços e tabela de encomenda ficam em `js/dados.js` (cópia dos mocks do app). **Nunca invente** peças, preços, prazos ou informações do ateliê.
-- Imagens e preços ainda são **provisórios** (ilustrações do protótipo). Para trocar uma foto, mantenha o nome do arquivo e gere as versões `-400.webp` e `-800.webp`.
-- Fotos de encomendas (pessoas, pets, homenagens) só com autorização dos clientes.
+- Peças do portfólio, "Outras peças" e preços ficam em `js/dados.js`; o texto das oficinas, no `index.html`. **Nunca invente** peças, preços, prazos ou informações do ateliê.
+- Mandala ainda **não tem preço nem prazo**: o site diz "a combinar" até a Malu passar.
+- Peça sem foto ganha uma ilustração (`tons`) e o selo "Foto em breve". Para pôr a foto, gere `<nome>-400.webp` e `<nome>-800.webp` e preencha `foto` e `descricaoImagem`.
+- Fotos de encomendas (pessoas, pets, homenagens) e depoimentos só com autorização dos clientes. Link para o post só quando ele não mostra nem marca cliente.
 
 ## Definição de pronto
 - HTML semântico: um `<h1>`, hierarquia de títulos, `header`/`main`/`section`/`footer`, link "pular para o conteúdo".

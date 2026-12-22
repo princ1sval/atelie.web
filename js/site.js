@@ -1,7 +1,6 @@
 /* ==========================================================================
    SITE — catálogo, detalhe, encomenda, dúvidas e animações de rolagem.
-   Mesmas regras do app (MandalaService, EncomendaService, FaqService),
-   em JS puro. Os dados vêm de js/dados.js (window.ATELIE).
+   Os dados vêm de js/dados.js (window.ATELIE).
    ========================================================================== */
 (() => {
   'use strict';
@@ -21,13 +20,38 @@
   /* ---------- Utilidades (as mesmas do app: utils/texto e utils/formatters) */
   // "Céu Azul" -> "ceu azul": busca sem acento e sem maiúscula
   const normalizar = (t) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
-  const moeda = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
-  const moedaInteira = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
-  const faixaPreco = (min, max) => `${moedaInteira.format(min)} a ${moedaInteira.format(max)}`;
+  const moeda = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', trailingZeroDisplay: 'stripIfInteger' });
   const linkWhats = (mensagem) => `https://wa.me/${D.whatsapp}?text=${encodeURIComponent(mensagem)}`;
-  const imagem = (nome, lado) => `assets/img/mandalas/${nome}-${lado}.webp`;
+  const arquivo = (nome, lado) => `assets/img/mandalas/${nome}-${lado}.webp`;
+
+  // Peça ainda sem foto: uma mandala de pontos nas cores dela (tons[0] é o fundo).
+  // Cada nome gera sempre o mesmo desenho.
+  function ilustrar(tons, nome) {
+    const semente = [...nome].reduce((n, c) => (n * 31 + c.charCodeAt(0)) % 9973, 7);
+    const [fundo, ...cores] = tons;
+    const cor = (i) => cores[i % cores.length];
+    const petalas = [10, 12, 14, 16][semente % 4];
+    let d = '';
+    const anel = (R, n, r, c, giro = 0) => {
+      for (let i = 0; i < n; i++) {
+        const a = ((giro + (360 * i) / n) * Math.PI) / 180;
+        d += `<circle cx="${(200 + R * Math.sin(a)).toFixed(1)}" cy="${(200 - R * Math.cos(a)).toFixed(1)}" r="${r}" fill="${c}"/>`;
+      }
+    };
+    const meio = 180 / petalas;
+    anel(0, 1, 12, cor(0));
+    anel(25, petalas, 4.5, cor(1));
+    for (let k = 0; k < 6; k++) anel(44 + k * 12, petalas, 7 - k * 0.8, cor(k + semente), k % 2 ? 0 : meio);
+    anel(122, petalas * 3, 3, cor(1));
+    anel(141, petalas, 8, cor(0), meio);
+    anel(141, petalas, 4, cor(2), 0);
+    anel(160, petalas * 4, 2.6, cor(2));
+    anel(179, petalas * 3, 5, cor(1), meio / 3);
+    return `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400"><circle cx="200" cy="200" r="200" fill="${fundo}"/>${d}</svg>`)}`;
+  }
+  const nomeImagem = (m) => m.foto || m.ilustracao;
+  const imagem = (m, lado) => (nomeImagem(m) ? arquivo(nomeImagem(m), lado) : ilustrar(m.tons, m.nome));
   const porId = new Map(D.mandalas.map((m) => [m.id, m]));
-  const descreverOrigem = (m) => (m.origem === 'prontaEntrega' ? 'Pronta entrega' : `Encomenda · ${D.temas[m.tema]}`);
 
   /* ---------- Detalhes pequenos ------------------------------------------- */
   const ano = $('[data-ano]');
@@ -43,18 +67,16 @@
     li.className = 'cartao-mandala';
     li.dataset.id = m.id;
     li.dataset.revela = '';
-    li.dataset.busca = normalizar([m.nome, ...m.cores].join(' '));
-    const info = m.origem === 'prontaEntrega'
-      ? `${m.tamanhoCm} cm · <strong>${moeda.format(m.preco)}</strong>`
-      : `${m.tamanhoCm} cm · ${m.subtitulo}`;
+    const info = [m.tamanhoCm && `${m.tamanhoCm} cm`, m.subtitulo].filter(Boolean).join(' · ');
+    const nome = nomeImagem(m);
+    const conjunto = nome ? `srcset="${arquivo(nome, 400)} 400w, ${arquivo(nome, 800)} 800w" sizes="(min-width: 1240px) 340px, (min-width: 760px) 28vw, 42vw"` : '';
     li.innerHTML = `
       <button class="cartao-mandala__botao" type="button" aria-haspopup="dialog">
         <span class="cartao-mandala__imagem">
-          <img src="${imagem(m.imagem, 400)}" srcset="${imagem(m.imagem, 400)} 400w, ${imagem(m.imagem, 800)} 800w"
-               sizes="(min-width: 1240px) 340px, (min-width: 760px) 28vw, 42vw"
-               width="400" height="400" alt="" loading="lazy" decoding="async">
+          <img src="${imagem(m, 400)}" ${conjunto} width="400" height="400" alt="" loading="${nome ? 'lazy' : 'eager'}" decoding="async">
+          ${m.foto ? '' : '<span class="selo-foto">Foto em breve</span>'}
         </span>
-        ${m.origem === 'encomenda' ? `<span class="cartao-mandala__origem">${D.temas[m.tema]}</span>` : ''}
+        <span class="cartao-mandala__origem">${D.temas[m.tema]}</span>
         <span class="cartao-mandala__nome">${m.nome}</span>
         <span class="cartao-mandala__info">${info}</span>
       </button>`;
@@ -62,12 +84,8 @@
     return li;
   }
 
-  const grades = {};
-  $$('[data-grade]').forEach((ul) => {
-    const origem = ul.dataset.grade;
-    D.mandalas.filter((m) => m.origem === origem).forEach((m) => ul.append(criarCartao(m)));
-    grades[origem] = ul;
-  });
+  const grade = $('[data-grade]');
+  if (grade) D.mandalas.forEach((m) => grade.append(criarCartao(m)));
 
   // FLIP: os cartões que ficam deslizam até o lugar novo; os que voltam, surgem
   function animarGrade(ul, mudar) {
@@ -90,33 +108,12 @@
     });
   }
 
-  function mostrarVazio(origem, vazio) {
-    const aviso = $(`[data-vazio="${origem}"]`);
-    if (aviso) aviso.hidden = !vazio;
-  }
-
-  // Pronta entrega: busca por nome ou cor (MandalaService.filtrarPorBusca)
-  const buscaPronta = $('[data-busca-pronta]');
-  if (buscaPronta && grades.prontaEntrega) {
-    buscaPronta.addEventListener('input', () => {
-      const termo = normalizar(buscaPronta.value);
-      let algum = false;
-      animarGrade(grades.prontaEntrega, () => {
-        [...grades.prontaEntrega.children].forEach((li) => {
-          li.hidden = termo !== '' && !li.dataset.busca.includes(termo);
-          if (!li.hidden) { algum = true; li.classList.add('revelado'); }
-        });
-      });
-      mostrarVazio('prontaEntrega', !algum);
-    });
-  }
-
-  // "Me surpreenda": o chacoalhar do app vira um botão. Não repete a última sorteada.
+  // "Me surpreenda": sorteia uma mandala visível e abre o detalhe. Não repete a última.
   let ultimaSorteada = '';
   const botaoSortear = $('[data-sortear]');
-  if (botaoSortear && grades.prontaEntrega) {
+  if (botaoSortear && grade) {
     botaoSortear.addEventListener('click', () => {
-      const visiveis = [...grades.prontaEntrega.children].filter((li) => !li.hidden);
+      const visiveis = [...grade.children].filter((li) => !li.hidden);
       const opcoes = visiveis.length > 1 ? visiveis.filter((li) => li.dataset.id !== ultimaSorteada) : visiveis;
       if (!opcoes.length) return;
       const li = opcoes[Math.floor(Math.random() * opcoes.length)];
@@ -130,10 +127,10 @@
     });
   }
 
-  // Portfólio: filtro por tema (MandalaService.opcoesDeFiltro + filtrarPorTema)
+  // Portfólio: filtro por tema (só os temas que já têm peça)
   const filtros = $('[data-filtros]');
-  if (filtros && grades.encomenda) {
-    const opcoes = [['todos', 'Todos'], ...Object.entries(D.temas)];
+  if (filtros && grade) {
+    const opcoes = [['todos', 'Todos'], ...Object.entries(D.temas).filter(([t]) => D.mandalas.some((m) => m.tema === t))];
     opcoes.forEach(([valor, rotulo]) => {
       const b = document.createElement('button');
       b.type = 'button';
@@ -147,15 +144,13 @@
       const b = ev.target.closest('[data-tema]');
       if (!b || b.getAttribute('aria-pressed') === 'true') return;
       $$('[data-tema]', filtros).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      let algum = false;
-      animarGrade(grades.encomenda, () => {
-        [...grades.encomenda.children].forEach((li) => {
+      animarGrade(grade, () => {
+        [...grade.children].forEach((li) => {
           const m = porId.get(li.dataset.id);
           li.hidden = b.dataset.tema !== 'todos' && m.tema !== b.dataset.tema;
-          if (!li.hidden) { algum = true; li.classList.add('revelado'); }
+          if (!li.hidden) li.classList.add('revelado');
         });
       });
-      mostrarVazio('encomenda', !algum);
     });
   }
 
@@ -168,24 +163,6 @@
   let cartaoAberto = null;
   let mandalaAberta = null;
   let fechando = false;
-
-  // Regra do Detalhe (MandalaService.obterAcaoDetalhe)
-  function acaoDetalhe(m) {
-    if (m.origem === 'prontaEntrega') {
-      return {
-        rotulo: 'Tenho interesse',
-        ajuda: 'Abre uma conversa com o ateliê no WhatsApp.',
-        href: linkWhats(`Olá, Malu! Vi a mandala "${m.nome}" no site e tenho interesse. Ela ainda está disponível?`),
-        externo: true,
-      };
-    }
-    return {
-      rotulo: 'Quero uma assim',
-      ajuda: `Leva ao pedido com o tema ${D.temas[m.tema]} já escolhido.`,
-      href: '#encomenda',
-      externo: false,
-    };
-  }
 
   // Uma cópia da imagem voa entre dois retângulos (fica dentro do <dialog>, que está na camada de cima)
   function voar(src, de, para, duracao) {
@@ -212,23 +189,20 @@
     cartaoAberto = li || null;
 
     const img = campo('img');
-    img.src = imagem(m.imagem, 800);
-    img.alt = m.descricaoImagem;
-    campo('origem').textContent = descreverOrigem(m);
+    img.src = imagem(m, 800);
+    img.alt = m.foto ? m.descricaoImagem : `Ilustração da peça ${m.nome}`;
+    campo('selo').hidden = Boolean(m.foto);
+    campo('origem').textContent = D.temas[m.tema];
     campo('nome').textContent = m.nome;
     campo('subtitulo').textContent = m.subtitulo;
     campo('descricao').textContent = m.descricao;
-    campo('tecnica').textContent = m.tecnica;
-    campo('base').textContent = m.base;
-    campo('tamanho').textContent = `${m.tamanhoCm} cm de diâmetro`;
-    campo('preco-linha').hidden = m.origem !== 'prontaEntrega';
-    campo('preco').textContent = m.preco ? moeda.format(m.preco) : '';
-    const acao = acaoDetalhe(m);
-    const botao = campo('acao');
-    botao.textContent = acao.rotulo;
-    botao.href = acao.href;
-    if (acao.externo) { botao.target = '_blank'; botao.rel = 'noopener'; } else { botao.removeAttribute('target'); botao.removeAttribute('rel'); }
-    campo('ajuda').textContent = acao.ajuda;
+    campo('tamanho-linha').hidden = !m.tamanhoCm;
+    campo('tamanho').textContent = m.tamanhoCm ? `${m.tamanhoCm} cm de diâmetro` : '';
+    campo('cores-linha').hidden = !m.cores;
+    campo('cores').textContent = m.cores || '';
+    campo('instagram-linha').hidden = !m.instagram;
+    if (m.instagram) campo('instagram').href = m.instagram;
+    campo('ajuda').textContent = `Leva ao pedido com o tema ${D.temas[m.tema]} já escolhido.`;
     $('[data-compartilhar-texto]', dialogo).textContent = 'Compartilhar';
 
     html.classList.add('travado');
@@ -287,7 +261,7 @@
 
     campo('acao').addEventListener('click', (ev) => {
       const m = mandalaAberta;
-      if (!m || m.origem !== 'encomenda') return; // "Tenho interesse" segue para o WhatsApp
+      if (!m) return;
       ev.preventDefault();
       fecharDetalhe(() => {
         encomenda.inspirarEm(m);
@@ -301,8 +275,7 @@
     $('[data-compartilhar]', dialogo).addEventListener('click', async () => {
       const m = mandalaAberta;
       if (!m) return;
-      const secao = m.origem === 'prontaEntrega' ? 'pronta-entrega' : 'portfolio';
-      const url = `${location.origin}${location.pathname}#${secao}`;
+      const url = `${location.origin}${location.pathname}#portfolio`;
       const texto = `Olha que linda a mandala "${m.nome}" da ${D.nome}!`;
       const rotulo = $('[data-compartilhar-texto]', dialogo);
       try {
@@ -318,7 +291,26 @@
   }
 
   /* ==========================================================================
-     ENCOMENDA — formulário com estimativa ao vivo (EncomendaService)
+     OUTRAS PEÇAS — cartões com preço e pedido pelo WhatsApp
+     ========================================================================== */
+  const pecas = $('[data-pecas]');
+  if (pecas) {
+    D.outrasPecas.forEach((p) => {
+      const li = document.createElement('li');
+      li.className = 'peca';
+      li.dataset.revela = '';
+      li.innerHTML = `
+        <img class="peca__desenho" src="${ilustrar(p.tons, p.nome)}" width="72" height="72" alt="" decoding="async">
+        <h3>${p.nome}</h3>
+        <p class="peca__descricao">${p.descricao}</p>
+        <p class="peca__preco">${p.aPartirDe ? '<small>a partir de</small> ' : ''}${moeda.format(p.preco)}</p>
+        <a class="link-seta" href="${linkWhats(`Olá, Malu! Vi no site: ${p.nome}. Quero saber mais!`)}" target="_blank" rel="noopener" aria-label="Pedir pelo WhatsApp: ${p.nome}">Pedir pelo WhatsApp <span aria-hidden="true">→</span></a>`;
+      pecas.append(li);
+    });
+  }
+
+  /* ==========================================================================
+     ENCOMENDA — formulário que monta a mensagem do WhatsApp
      ========================================================================== */
   const encomenda = (() => {
     const form = $('[data-form-encomenda]');
@@ -331,9 +323,9 @@
         `<label class="chip"><input type="radio" name="tema" value="${valor}">${rotulo}</label>`);
     });
     const campoTamanho = $('[data-tamanhos-form]', form);
-    Object.keys(D.tabelaEncomenda).forEach((tam) => {
+    [...D.tamanhos.map((t) => [t, `${t} cm`]), ['', 'Ainda não sei']].forEach(([valor, rotulo]) => {
       campoTamanho.insertAdjacentHTML('beforeend',
-        `<label class="chip"><input type="radio" name="tamanho" value="${tam}"${tam === '30' ? ' checked' : ''}>${tam} cm</label>`);
+        `<label class="chip"><input type="radio" name="tamanho" value="${valor}"${valor === '' ? ' checked' : ''}>${rotulo}</label>`);
     });
 
     const nome = form.elements.nome;
@@ -341,8 +333,6 @@
     const cores = form.elements.cores;
     const presente = form.elements.presente;
     const contador = $('[data-contador-ideia]', form);
-    const precoEl = $('[data-estimativa-preco]', form);
-    const prazoEl = $('[data-estimativa-prazo]', form);
     const resumo = $('[data-resumo]', form);
     const avisoEnviado = $('[data-enviado]', form);
     const insp = { caixa: $('[data-inspiracao]', form), img: $('[data-inspiracao-img]', form), nome: $('[data-inspiracao-nome]', form) };
@@ -352,21 +342,14 @@
     const ler = () => ({
       nome: nome.value.trim(),
       tema: (form.elements.tema.value || null),
-      tamanhoCm: Number(form.elements.tamanho.value || 30),
+      tamanhoCm: Number(form.elements.tamanho.value) || null,
       cores: cores.value.trim(),
       ideia: ideia.value.trim(),
       presente: presente.checked,
       inspiracao,
     });
 
-    // EncomendaService.estimar
-    function estimar(p) {
-      const t = D.tabelaEncomenda[p.tamanhoCm];
-      const extra = p.presente ? D.adicionalPresente : 0;
-      return { precoMinimo: t.precoMinimo + extra, precoMaximo: t.precoMaximo + extra, prazoDias: t.prazoDias };
-    }
-
-    // EncomendaService.validar (sem o WhatsApp: a pessoa já manda do próprio número)
+    // Não pede o WhatsApp: a pessoa já manda do próprio número
     function validar(p) {
       const erros = {};
       if (p.nome.length < 2) erros.nome = 'Informe seu nome.';
@@ -386,23 +369,14 @@
       });
     }
 
-    const trocarTexto = (el, texto) => {
-      if (el.textContent === texto) return;
-      el.textContent = texto;
-      el.classList.remove('mudou');
-      void el.offsetWidth;
-      el.classList.add('mudou');
-    };
+    const descreverTamanho = (p) => (p.tamanhoCm ? `cerca de ${p.tamanhoCm} cm` : 'a definir');
 
     function atualizar() {
       const p = ler();
-      const e = estimar(p);
-      trocarTexto(precoEl, faixaPreco(e.precoMinimo, e.precoMaximo));
-      trocarTexto(prazoEl, `pronta em cerca de ${e.prazoDias} dias`);
       const linhas = [
         ['Tema', p.tema ? D.temas[p.tema] : '—'],
-        ['Tamanho', `${p.tamanhoCm} cm`],
-        ['Presente', p.presente ? 'sim, com cartão' : 'não'],
+        ['Tamanho', descreverTamanho(p)],
+        ['Presente', p.presente ? 'sim' : 'não'],
       ];
       if (p.inspiracao) linhas.push(['Inspiração', p.inspiracao.nome]);
       resumo.innerHTML = '';
@@ -417,18 +391,18 @@
       if (tentouEnviar) mostrarErros(validar(p));
     }
 
-    function mensagem(p, e) {
+    function mensagem(p) {
       const linhas = [
         'Olá, Malu! Quero encomendar uma mandala.',
         '',
         `• Nome: ${p.nome}`,
         `• Tema: ${D.temas[p.tema]}`,
-        `• Tamanho: ${p.tamanhoCm} cm`,
+        `• Tamanho: ${descreverTamanho(p)}`,
       ];
       if (p.cores) linhas.push(`• Cores: ${p.cores}`);
       linhas.push(`• Para presente: ${p.presente ? 'sim' : 'não'}`);
       if (p.inspiracao) linhas.push(`• Inspiração: ${p.inspiracao.nome} (portfólio)`);
-      linhas.push(`• Ideia: ${p.ideia}`, '', `Estimativa que vi no site: ${faixaPreco(e.precoMinimo, e.precoMaximo)}, cerca de ${e.prazoDias} dias.`);
+      linhas.push(`• Ideia: ${p.ideia}`);
       return linhas.join('\n');
     }
 
@@ -447,7 +421,7 @@
         avisoEnviado.hidden = true;
         return;
       }
-      const link = linkWhats(mensagem(p, estimar(p)));
+      const link = linkWhats(mensagem(p));
       window.open(link, '_blank', 'noopener');
       avisoEnviado.innerHTML = '';
       avisoEnviado.append('Abrimos o WhatsApp com o seu pedido. Não abriu? ');
@@ -461,14 +435,14 @@
       inspiracao = m;
       const radio = $(`input[name="tema"][value="${m.tema}"]`, form);
       if (radio) radio.checked = true;
-      insp.img.src = imagem(m.imagem, 400);
+      insp.img.src = imagem(m, 400);
       insp.nome.textContent = m.nome;
       insp.caixa.hidden = false;
       // a inspiração é uma referência; o tamanho é escolhido pela pessoa (só sugere o mais próximo)
-      const tamanhos = Object.keys(D.tabelaEncomenda).map(Number);
-      const perto = tamanhos.reduce((a, b) => (Math.abs(b - m.tamanhoCm) < Math.abs(a - m.tamanhoCm) ? b : a));
-      const radioTam = $(`input[name="tamanho"][value="${perto}"]`, form);
-      if (radioTam) radioTam.checked = true;
+      if (m.tamanhoCm) {
+        const perto = D.tamanhos.reduce((a, b) => (Math.abs(b - m.tamanhoCm) < Math.abs(a - m.tamanhoCm) ? b : a));
+        $(`input[name="tamanho"][value="${perto}"]`, form).checked = true;
+      }
       atualizar();
     }
     $('[data-inspiracao-tirar]', form).addEventListener('click', () => {
@@ -483,7 +457,7 @@
   })();
 
   /* ==========================================================================
-     DÚVIDAS — busca (FaqService.montarSecoes: filtra e esconde grupos vazios)
+     DÚVIDAS — busca (filtra e esconde grupos vazios)
      ========================================================================== */
   const buscaFaq = $('[data-busca-faq]');
   if (buscaFaq) {

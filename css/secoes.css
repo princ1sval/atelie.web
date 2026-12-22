@@ -221,14 +221,41 @@
   .tecnica__grade { grid-template-columns: 0.95fr 1.05fr; gap: var(--esp-8); }
 }
 
+/* Como nasce uma mandala: cinco passos, um ponto maior a cada etapa */
+.passos__titulo { margin-top: var(--respiro-secao); }
+.passos { display: grid; gap: var(--esp-5); margin-top: var(--esp-6); }
+.passo { position: relative; padding-left: 44px; }
+.passo::before {
+  content: "";
+  position: absolute;
+  top: 0.35em;
+  left: 0;
+  width: var(--passo-ponto, 10px);
+  height: var(--passo-ponto, 10px);
+  border-radius: 50%;
+  background: var(--cor-marrom);
+}
+.passo:nth-child(2) { --passo-ponto: 14px; }
+.passo:nth-child(3) { --passo-ponto: 18px; }
+.passo:nth-child(4) { --passo-ponto: 22px; }
+.passo:nth-child(5) { --passo-ponto: 26px; }
+.passo h3 { font-size: var(--fs-destaque); }
+.passo p { margin-top: var(--esp-1); color: var(--cor-texto-suave); font-size: var(--fs-pequeno); }
+@media (min-width: 860px) {
+  .passos { grid-template-columns: repeat(5, 1fr); }
+  .passo { padding: 44px 0 0; }
+  .passo::before { top: calc(26px - var(--passo-ponto, 10px)); }
+}
+
 /* ==========================================================================
-   CATÁLOGO — pronta entrega e portfólio
+   CATÁLOGO — portfólio
    ========================================================================== */
 .catalogo__cabeca { display: grid; gap: var(--esp-6); }
 .catalogo__ferramentas { display: flex; flex-wrap: wrap; align-items: center; gap: var(--esp-3); }
 @media (min-width: 960px) {
   .catalogo__cabeca { grid-template-columns: 1fr auto; align-items: end; gap: var(--esp-7); }
-  .catalogo__cabeca .chips { justify-content: flex-end; max-width: 36rem; }
+  .catalogo__ferramentas { justify-content: flex-end; max-width: 36rem; }
+  .catalogo__cabeca .chips { justify-content: flex-end; }
 }
 
 /* Campo de busca com lupa */
@@ -256,7 +283,6 @@
   font-size: var(--fs-pequeno);
   transition: border-color var(--dur-rapida), box-shadow var(--dur-rapida);
 }
-.secao--superficie .campo-busca input { background: var(--cor-creme); }
 .duvidas .campo-busca input { background: var(--cor-superficie); }
 .campo-busca input::placeholder { color: var(--cor-texto-suave); opacity: 1; }
 
@@ -319,6 +345,7 @@
   text-align: left;
 }
 .cartao-mandala__imagem {
+  position: relative;
   display: grid;
   place-items: center;
   aspect-ratio: 1;
@@ -349,7 +376,6 @@
   line-height: 1.25;
 }
 .cartao-mandala__info { color: var(--cor-texto-suave); font-size: var(--fs-pequeno); }
-.cartao-mandala__info strong { color: var(--cor-musgo); }
 
 /* Mandala sorteada: um brilho rápido no cartão */
 .cartao-mandala--sorteada .cartao-mandala__imagem { animation: sorteada 900ms var(--ease-entrada); }
@@ -364,8 +390,63 @@
   animation: surgir var(--dur-media) var(--ease-entrada);
 }
 
+/* Selo das peças que ainda não têm foto */
+.selo-foto {
+  position: absolute;
+  bottom: var(--esp-2);
+  left: 50%;
+  translate: -50% 0;
+  padding: 2px var(--esp-3);
+  border-radius: var(--raio-pilula);
+  background: var(--cor-superficie);
+  color: var(--cor-texto-suave);
+  font-size: 0.6875rem;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
 /* ==========================================================================
-   ENCOMENDA — formulário + estimativa ao vivo
+   OUTRAS PEÇAS — cartões com preço
+   ========================================================================== */
+.pecas { display: grid; gap: var(--esp-4); margin-top: var(--esp-7); }
+.peca {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  column-gap: var(--esp-4);
+  align-content: start;
+  padding: var(--esp-5);
+  border: 1px solid var(--cor-linha);
+  border-radius: var(--raio-m);
+  background: var(--cor-superficie);
+}
+.peca > * { grid-column: 2; }
+.peca__desenho { grid-column: 1; grid-row: 1 / span 4; width: 72px; border-radius: 50%; }
+.peca h3 { font-size: var(--fs-destaque); }
+.peca__descricao { margin-top: var(--esp-1); color: var(--cor-texto-suave); font-size: var(--fs-pequeno); }
+.peca__preco { margin-top: var(--esp-3); color: var(--cor-musgo); font-family: var(--fonte-titulo); font-size: var(--fs-h3); line-height: 1.3; }
+.peca__preco small { color: var(--cor-texto-suave); font-family: var(--fonte-texto); }
+.peca .link-seta { min-height: 44px; }
+.pecas__nota { margin-top: var(--esp-5); color: var(--cor-texto-suave); font-size: var(--fs-pequeno); }
+@media (min-width: 700px) { .pecas { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1080px) { .pecas { grid-template-columns: repeat(3, 1fr); } }
+
+/* ==========================================================================
+   OFICINAS
+   ========================================================================== */
+.oficinas__grade { display: grid; gap: var(--esp-7); align-items: center; }
+.oficinas__acao { margin-top: var(--esp-6) !important; }
+.oficinas__cartao {
+  padding: clamp(24px, 4vw, 44px);
+  border-radius: var(--raio-g);
+  background: var(--cor-salvia-clara);
+}
+.oficinas__cartao dl { display: grid; gap: var(--esp-4); margin-block: var(--esp-5); }
+.oficinas__cartao dt { color: var(--cor-destaque); font-size: 0.75rem; font-weight: var(--peso-forte); }
+.oficinas__cartao p { font-size: var(--fs-pequeno); }
+@media (min-width: 900px) { .oficinas__grade { grid-template-columns: 1.1fr 0.9fr; gap: var(--esp-8); } }
+
+/* ==========================================================================
+   ENCOMENDA — formulário + resumo do pedido
    ========================================================================== */
 .encomenda__cabeca { max-width: 46rem; }
 .encomenda__grade {
@@ -471,7 +552,7 @@
 .interruptor__texto strong { font-weight: var(--peso-medio); font-size: var(--fs-pequeno); }
 .interruptor__texto small { color: var(--cor-texto-suave); }
 
-/* Estimativa */
+/* Resumo do pedido */
 .estimativa__caixa {
   display: grid;
   gap: var(--esp-2);
@@ -488,7 +569,6 @@
   line-height: 1.1;
 }
 .estimativa__prazo { color: var(--cor-amarelo); }
-.estimativa__preco.mudou, .estimativa__prazo.mudou { animation: surgir 450ms var(--ease-entrada); }
 .estimativa__resumo {
   display: grid;
   gap: var(--esp-1);
@@ -700,6 +780,7 @@ html.travado { overflow: hidden; }
 .detalhe__fechar:hover { rotate: 90deg; }
 .detalhe__fechar svg { width: 20px; height: 20px; }
 .detalhe__imagem {
+  position: relative;
   display: grid;
   place-items: center;
   padding: clamp(28px, 6vw, 56px);
@@ -721,9 +802,9 @@ html.travado { overflow: hidden; }
   margin-block: var(--esp-2);
 }
 .detalhe__ficha div { padding: var(--esp-3) var(--esp-4); border-radius: var(--raio-p); background: var(--cor-creme); }
+.detalhe__ficha [data-detalhe-cores-linha] { grid-column: 1 / -1; }
 .detalhe__ficha dt { color: var(--cor-texto-suave); font-size: 0.75rem; }
 .detalhe__ficha dd { font-size: var(--fs-pequeno); font-weight: var(--peso-medio); }
-.detalhe__preco { color: var(--cor-musgo); font-family: var(--fonte-titulo); font-size: 1.25rem !important; font-weight: var(--peso-texto) !important; }
 .detalhe__acoes { display: flex; flex-wrap: wrap; gap: var(--esp-3); margin-top: var(--esp-2); }
 .detalhe__ajuda { color: var(--cor-texto-suave); font-size: 0.75rem; }
 @media (min-width: 760px) {
