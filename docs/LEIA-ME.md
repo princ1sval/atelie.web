@@ -31,7 +31,8 @@ O passo a passo está no topo de `js/dados.js`. O selo "Foto em breve" some sozi
 
 ## Pendências (antes de virar site oficial do ateliê)
 - [ ] Preço das mandalas por tamanho. Hoje o site diz "a combinar".
-- [ ] Autorização dos clientes para as fotos da mandala família, da mandala pet, do chaveiro pet e do enfeite de porta. As fotos já chegaram, mas não estão no repositório, que é público.
+- [x] Autorização dos clientes para as fotos da mandala família, da mandala pet, do chaveiro pet e do enfeite de porta (confirmada em 22/12/2026).
+- [ ] Preço e prazo dos enfeites de porta.
 - [ ] Fotos da mandala 7 Chakras e das placas decorativas.
 - [ ] Confirmar com a Malu se a mandala vermelha de pontos brancos é a Terracota.
 - [ ] Confirmar o número do WhatsApp.

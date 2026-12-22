@@ -314,7 +314,7 @@
         </div>
         <h3>${p.nome}</h3>
         <p class="peca__descricao">${p.descricao}</p>
-        <p class="peca__preco">${p.aPartirDe ? '<small>a partir de</small> ' : ''}${moeda.format(p.preco)}</p>
+        <p class="peca__preco">${p.preco ? `${p.aPartirDe ? '<small>a partir de</small> ' : ''}${moeda.format(p.preco)}` : '<small>valor a combinar</small>'}</p>
         ${p.prazo ? `<p class="peca__prazo">Prazo: ${p.prazo}</p>` : ''}
         <a class="link-seta" href="${linkWhats(`Olá, Malu! Vi no site: ${p.nome}. Quero saber mais!`)}" target="_blank" rel="noopener" aria-label="Pedir pelo WhatsApp: ${p.nome}">Pedir <span class="peca__pelo">pelo WhatsApp</span> <span aria-hidden="true">→</span></a>`;
       if (convite) convite.before(li); else pecas.append(li);

@@ -436,29 +436,32 @@
 .peca__desenho img { border-radius: 50%; }
 .peca h3, .peca-convite h3 { font-size: var(--fs-destaque); line-height: 1.25; }
 .peca h3 { margin-top: var(--esp-3); }
+.peca-convite p { font-size: var(--fs-pequeno); line-height: 1.55; }
 .peca__descricao, .peca__prazo { margin-top: var(--esp-1); color: var(--cor-texto-suave); font-size: var(--fs-pequeno); line-height: 1.55; }
 .peca__preco { margin-top: var(--esp-1); color: var(--cor-musgo); font-family: var(--fonte-titulo); font-size: var(--fs-h3); line-height: 1.3; }
 .peca__preco small { color: var(--cor-texto-suave); font-family: var(--fonte-texto); }
 .peca .link-seta, .peca-convite .link-seta { min-height: 44px; }
 .peca__pelo { display: none; } /* coluna estreita: o link fica só "Pedir" */
+/* no celular ocupa a vaga ao lado da última peça; no computador vira uma faixa embaixo de todas */
 .peca-convite {
-  grid-column: 1 / -1;
+  align-self: start;
+  aspect-ratio: 4 / 5;
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: var(--esp-2);
-  padding: clamp(24px, 4vw, 40px);
+  padding: clamp(16px, 4vw, 40px);
   border-radius: var(--raio-m);
   background: var(--cor-salvia-clara);
 }
 .pecas__nota { margin-top: var(--esp-5); color: var(--cor-texto-suave); font-size: var(--fs-pequeno); }
 @media (min-width: 640px) {
-  .peca .link-seta { gap: 0.3em; }
+  .peca .link-seta, .peca-convite .link-seta { gap: 0.3em; }
   .peca__pelo { display: inline; }
 }
 @media (min-width: 1080px) {
   .pecas { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--esp-7) var(--vao); }
-  .peca-convite { grid-column: auto; aspect-ratio: 4 / 5; align-self: start; }
+  .peca-convite { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; aspect-ratio: auto; padding-block: var(--esp-5); }
 }
 
 /* ==========================================================================

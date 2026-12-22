@@ -35,7 +35,7 @@ window.ATELIE = {
 
   // ---------- OUTRAS PEÇAS (preços dos destaques do Instagram) ----------
   // aPartirDe: true = valor inicial, varia com o desenho
-  // prazo: só nas peças em que a Malu passou
+  // preco e prazo: só nas peças em que a Malu passou (sem preco, o site diz "valor a combinar")
   outrasPecas: [
     {
       nome: 'Marca-páginas',
@@ -79,7 +79,12 @@ window.ATELIE = {
       preco: 55,
       aPartirDe: true,
       prazo: '3 dias úteis',
-      tons: ['#D9772B', '#F6F2DF', '#5A3A2B', '#F2E3A0'],
+      fotos: [{ arquivo: 'chaveiro-pet', alt: 'Chaveiro redondo laranja com um cachorro caramelo de língua de fora, na palma da mão' }],
+    },
+    {
+      nome: 'Enfeites de porta',
+      descricao: 'Em pinus, pintados à mão. Este é de safári, com o nome da criança.',
+      fotos: [{ arquivo: 'enfeite-porta', alt: 'Enfeite de porta redondo em madeira, com zebra, leão e girafa pintados embaixo do nome da criança' }],
     },
     {
       nome: 'Placas decorativas',
@@ -113,7 +118,8 @@ window.ATELIE = {
       descricao: 'A família desenhada no centro do círculo, com o cachorro junto.',
       tamanhoCm: 45,
       cores: 'bege, marrom, branco e preto',
-      tons: ['#E3D2B4', '#5A3A2B', '#FFFCF3', '#2E2A26'],
+      foto: 'familia',
+      descricaoImagem: 'Mandala clara com o retrato pintado de três pessoas de roupa preta e um cachorrinho branco no colo, cercado de pétalas em tons de marrom',
     },
     {
       id: 'pet',
@@ -122,7 +128,8 @@ window.ATELIE = {
       subtitulo: 'Alguns amores merecem ser guardados pra sempre',
       descricao: 'Um pedido para eternizar o carinho por uma companheira de quatro patas. Primeiro as marcações e a base, depois sombras, luzes e os últimos detalhes.',
       cores: 'marrom-claro, preto, branco e rosa',
-      tons: ['#B98F68', '#2E2A26', '#FFFCF3', '#E3A3A8'],
+      foto: 'pet',
+      descricaoImagem: 'Mandala cor de madeira com o retrato de uma cachorra preta de boca aberta, o nome dela pintado em cima e pétalas de contorno preto em volta',
     },
     {
       id: 'jesus-misericordioso',
