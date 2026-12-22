@@ -303,8 +303,8 @@ small { font-size: var(--fs-pequeno); }
   font-weight: var(--peso-forte);
   text-decoration: none;
 }
-.link-seta span { transition: transform var(--dur-media) var(--ease-entrada); }
-.link-seta:hover span { transform: translateX(4px); }
+.link-seta [aria-hidden] { transition: transform var(--dur-media) var(--ease-entrada); }
+.link-seta:hover [aria-hidden] { transform: translateX(4px); }
 
 /* ---------- Acessibilidade ------------------------------------------------ */
 :focus-visible {

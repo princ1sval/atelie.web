@@ -23,6 +23,9 @@
   const moeda = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', trailingZeroDisplay: 'stripIfInteger' });
   const linkWhats = (mensagem) => `https://wa.me/${D.whatsapp}?text=${encodeURIComponent(mensagem)}`;
   const arquivo = (nome, lado) => `assets/img/mandalas/${nome}-${lado}.webp`;
+  const arquivoPeca = (nome, lado) => `assets/img/pecas/${nome}-${lado}.webp`;
+  // Dias úteis de produção: vale a primeira faixa em que o diâmetro cabe
+  const prazoMandala = (cm) => D.prazosMandala.find((faixa) => cm <= faixa.ate).dias;
 
   // Peça ainda sem foto: uma mandala de pontos nas cores dela (tons[0] é o fundo).
   // Cada nome gera sempre o mesmo desenho.
@@ -49,8 +52,7 @@
     anel(179, petalas * 3, 5, cor(1), meio / 3);
     return `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400"><circle cx="200" cy="200" r="200" fill="${fundo}"/>${d}</svg>`)}`;
   }
-  const nomeImagem = (m) => m.foto || m.ilustracao;
-  const imagem = (m, lado) => (nomeImagem(m) ? arquivo(nomeImagem(m), lado) : ilustrar(m.tons, m.nome));
+  const imagem = (m, lado) => (m.foto ? arquivo(m.foto, lado) : ilustrar(m.tons, m.nome));
   const porId = new Map(D.mandalas.map((m) => [m.id, m]));
 
   /* ---------- Detalhes pequenos ------------------------------------------- */
@@ -68,12 +70,11 @@
     li.dataset.id = m.id;
     li.dataset.revela = '';
     const info = [m.tamanhoCm && `${m.tamanhoCm} cm`, m.subtitulo].filter(Boolean).join(' · ');
-    const nome = nomeImagem(m);
-    const conjunto = nome ? `srcset="${arquivo(nome, 400)} 400w, ${arquivo(nome, 800)} 800w" sizes="(min-width: 1240px) 340px, (min-width: 760px) 28vw, 42vw"` : '';
+    const conjunto = m.foto ? `srcset="${arquivo(m.foto, 400)} 400w, ${arquivo(m.foto, 800)} 800w" sizes="(min-width: 1240px) 340px, (min-width: 760px) 28vw, 42vw"` : '';
     li.innerHTML = `
       <button class="cartao-mandala__botao" type="button" aria-haspopup="dialog">
         <span class="cartao-mandala__imagem">
-          <img src="${imagem(m, 400)}" ${conjunto} width="400" height="400" alt="" loading="${nome ? 'lazy' : 'eager'}" decoding="async">
+          <img src="${imagem(m, 400)}" ${conjunto} width="400" height="400" alt="" loading="${m.foto ? 'lazy' : 'eager'}" decoding="async">
           ${m.foto ? '' : '<span class="selo-foto">Foto em breve</span>'}
         </span>
         <span class="cartao-mandala__origem">${D.temas[m.tema]}</span>
@@ -84,8 +85,9 @@
     return li;
   }
 
+  // As que já têm foto vêm primeiro; dentro de cada grupo vale a ordem do dados.js
   const grade = $('[data-grade]');
-  if (grade) D.mandalas.forEach((m) => grade.append(criarCartao(m)));
+  if (grade) [...D.mandalas].sort((a, b) => Boolean(b.foto) - Boolean(a.foto)).forEach((m) => grade.append(criarCartao(m)));
 
   // FLIP: os cartões que ficam deslizam até o lugar novo; os que voltam, surgem
   function animarGrade(ul, mudar) {
@@ -108,13 +110,15 @@
     });
   }
 
-  // "Me surpreenda": sorteia uma mandala visível e abre o detalhe. Não repete a última.
+  // "Me surpreenda": sorteia uma mandala visível (de preferência com foto) e abre o detalhe. Não repete a última.
   let ultimaSorteada = '';
   const botaoSortear = $('[data-sortear]');
   if (botaoSortear && grade) {
     botaoSortear.addEventListener('click', () => {
       const visiveis = [...grade.children].filter((li) => !li.hidden);
-      const opcoes = visiveis.length > 1 ? visiveis.filter((li) => li.dataset.id !== ultimaSorteada) : visiveis;
+      const comFoto = visiveis.filter((li) => porId.get(li.dataset.id).foto);
+      const lista = comFoto.length ? comFoto : visiveis;
+      const opcoes = lista.length > 1 ? lista.filter((li) => li.dataset.id !== ultimaSorteada) : lista;
       if (!opcoes.length) return;
       const li = opcoes[Math.floor(Math.random() * opcoes.length)];
       ultimaSorteada = li.dataset.id;
@@ -295,17 +299,25 @@
      ========================================================================== */
   const pecas = $('[data-pecas]');
   if (pecas) {
+    const convite = $('[data-convite]', pecas); // fica sempre por último
+    const fotoPeca = (f) => `
+          <img src="${arquivoPeca(f.arquivo, 400)}" srcset="${arquivoPeca(f.arquivo, 400)} 400w, ${arquivoPeca(f.arquivo, 800)} 800w" sizes="(min-width: 1080px) 380px, 45vw" width="400" height="500" alt="${f.alt.replace(/"/g, '&quot;')}" loading="lazy" decoding="async">`;
+    const desenhoPeca = (p) => `
+          <span class="peca__desenho"><img src="${ilustrar(p.tons, p.nome)}" width="400" height="400" alt="" decoding="async"><span class="selo-foto">Foto em breve</span></span>`;
     D.outrasPecas.forEach((p) => {
       const li = document.createElement('li');
-      li.className = 'peca';
+      const fotos = p.fotos || [];
+      li.className = fotos.length > 1 ? 'peca peca--larga' : 'peca';
       li.dataset.revela = '';
       li.innerHTML = `
-        <img class="peca__desenho" src="${ilustrar(p.tons, p.nome)}" width="72" height="72" alt="" decoding="async">
+        <div class="peca__fotos">${fotos.length ? fotos.map(fotoPeca).join('') : desenhoPeca(p)}
+        </div>
         <h3>${p.nome}</h3>
         <p class="peca__descricao">${p.descricao}</p>
         <p class="peca__preco">${p.aPartirDe ? '<small>a partir de</small> ' : ''}${moeda.format(p.preco)}</p>
-        <a class="link-seta" href="${linkWhats(`Olá, Malu! Vi no site: ${p.nome}. Quero saber mais!`)}" target="_blank" rel="noopener" aria-label="Pedir pelo WhatsApp: ${p.nome}">Pedir pelo WhatsApp <span aria-hidden="true">→</span></a>`;
-      pecas.append(li);
+        ${p.prazo ? `<p class="peca__prazo">Prazo: ${p.prazo}</p>` : ''}
+        <a class="link-seta" href="${linkWhats(`Olá, Malu! Vi no site: ${p.nome}. Quero saber mais!`)}" target="_blank" rel="noopener" aria-label="Pedir pelo WhatsApp: ${p.nome}">Pedir <span class="peca__pelo">pelo WhatsApp</span> <span aria-hidden="true">→</span></a>`;
+      if (convite) convite.before(li); else pecas.append(li);
     });
   }
 
@@ -334,6 +346,8 @@
     const presente = form.elements.presente;
     const contador = $('[data-contador-ideia]', form);
     const resumo = $('[data-resumo]', form);
+    const campoPrazo = $('[data-prazo]', form);
+    const prazoGeral = campoPrazo.textContent; // o do HTML, para quem ainda não sabe o tamanho
     const avisoEnviado = $('[data-enviado]', form);
     const insp = { caixa: $('[data-inspiracao]', form), img: $('[data-inspiracao-img]', form), nome: $('[data-inspiracao-nome]', form) };
     let inspiracao = null;
@@ -387,6 +401,8 @@
         li.append(s1, s2);
         resumo.append(li);
       });
+      const prazo = p.tamanhoCm ? `Prazo: ${prazoMandala(p.tamanhoCm)} dias úteis` : prazoGeral;
+      if (campoPrazo.textContent !== prazo) campoPrazo.textContent = prazo;
       contador.textContent = `${ideia.value.length}/${D.limiteIdeia}`;
       if (tentouEnviar) mostrarErros(validar(p));
     }

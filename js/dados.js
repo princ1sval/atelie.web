@@ -1,14 +1,18 @@
 /* ==========================================================================
    DADOS do ateliê — peças, preços e temas do catálogo.
    É o único lugar para trocar o conteúdo do portfólio e de "Outras peças".
-   Fonte: perfil público @malu.mandalas (posts e destaques lidos em 22/12/2026).
-   Só entra aqui o que está publicado lá ou foi confirmado pela Malu.
+   Fonte: perfil público @malu.mandalas (posts e destaques) e respostas da
+   Malu, tudo de 22/12/2026. Só entra aqui o que ela publicou ou confirmou.
 
-   Fotos: enquanto a peça não tem foto, o site desenha uma ilustração com as
-   cores de `tons` e mostra o selo "Foto em breve". Para pôr a foto real, salve
-   assets/img/mandalas/<nome>-400.webp e -800.webp e acrescente na peça:
+   Fotos das mandalas: quadradas, com a borda da peça encostando nos quatro
+   lados (o site mostra em círculo). Salve assets/img/mandalas/<nome>-400.webp
+   e -800.webp e acrescente na peça:
      foto: '<nome>', descricaoImagem: 'o que aparece na foto'
-   Fotos de famílias, pets e homenagens: só com autorização dos clientes.
+   Fotos das outras peças: em pé, 4 por 5 (400x500 e 800x1000), em
+   assets/img/pecas/. Com duas fotos, a peça ocupa duas colunas.
+   Sem foto, o site desenha uma ilustração com as cores de `tons`, mostra o
+   selo "Foto em breve" e põe a mandala no fim do portfólio.
+   Fotos de famílias, pets e de peças com nome de cliente: só com autorização.
    ========================================================================== */
 window.ATELIE = {
   nome: 'Malu Mandalas',
@@ -23,19 +27,67 @@ window.ATELIE = {
     outro: 'Outro',
   },
 
-  // Tamanhos oferecidos no pedido. Preço e prazo: falta a Malu passar, então o site não estima.
-  tamanhos: [20, 30, 40, 50],
+  // Tamanhos oferecidos no pedido, em cm. Preço: falta a Malu passar, então o site não estima.
+  tamanhos: [20, 30, 35, 40, 50],
+  // Prazo de produção em dias úteis, por diâmetro (de 35 cm para cima é o mesmo)
+  prazosMandala: [{ ate: 20, dias: 5 }, { ate: 30, dias: 7 }, { ate: Infinity, dias: 10 }],
   limiteIdeia: 500,
 
   // ---------- OUTRAS PEÇAS (preços dos destaques do Instagram) ----------
   // aPartirDe: true = valor inicial, varia com o desenho
+  // prazo: só nas peças em que a Malu passou
   outrasPecas: [
-    { nome: 'Chaveiros de mandala', descricao: 'Mandalas pequeninas para levar com você. Boas para lembrancinha.', preco: 15, aPartirDe: true, tons: ['#1E1E1E', '#F2A33A', '#D9628B', '#F6F2DF'] },
-    { nome: 'Chaveiros pet', descricao: 'O seu bichinho pintado à mão num chaveiro redondo.', preco: 55, aPartirDe: true, tons: ['#D9772B', '#F6F2DF', '#5A3A2B', '#F2E3A0'] },
-    { nome: 'Marca-páginas', descricao: 'Inspirados em obras de arte, pintados à mão e com pingente.', preco: 65, aPartirDe: true, tons: ['#24406B', '#F2C94C', '#F6F2DF', '#7FA6D6'] },
-    { nome: 'Placas de proteção', descricao: 'Placa redonda com folhas, frase e cordão para pendurar.', preco: 34.9, aPartirDe: false, tons: ['#A1412F', '#7E9B5B', '#F6F2DF', '#F2E3A0'] },
-    { nome: 'Placas decorativas', descricao: 'Desenhos, flores e trechos de músicas e livros.', preco: 35, aPartirDe: true, tons: ['#EFE6CC', '#3E77B6', '#7E9B5B', '#D9628B'] },
-    { nome: 'Pratinhos de barro', descricao: 'Pratinho de 12 cm com uma frase cercada de pontinhos.', preco: 55, aPartirDe: true, tons: ['#F2CF5B', '#D9628B', '#F6F2DF', '#A1412F'] },
+    {
+      nome: 'Marca-páginas',
+      descricao: 'Com mandala ou releituras de obras de arte. O preço é o das releituras.',
+      preco: 65,
+      aPartirDe: true,
+      prazo: '3 a 5 dias úteis',
+      fotos: [
+        { arquivo: 'marca-pagina-mandala', alt: 'Marca-página com meia mandala azul, olhos gregos e pingente azul, sobre um livro aberto' },
+        { arquivo: 'marca-paginas-arte', alt: 'Dois marca-páginas: um com a Vênus de Botticelli e outro com O Beijo, de Klimt' },
+      ],
+    },
+    {
+      nome: 'Chaveiros de mandala',
+      descricao: 'Mandalas pequeninas para levar com você. Boas para lembrancinha.',
+      preco: 15,
+      aPartirDe: true,
+      prazo: '3 dias úteis',
+      fotos: [{ arquivo: 'chaveiro-mandala', alt: 'Chaveiro redondo com mandala vermelha, laranja e dourada em fundo preto, com pingente dourado' }],
+    },
+    {
+      nome: 'Placas de proteção',
+      descricao: 'Placa redonda com folhas, frase e cordão para pendurar.',
+      preco: 34.9,
+      aPartirDe: false,
+      fotos: [{ arquivo: 'placa-protecao', alt: 'Placa redonda azul com espadas-de-são-jorge, uma faca e a frase "Eu não ando só"' }],
+    },
+    {
+      nome: 'Pratinhos de barro',
+      descricao: 'Com frase ou com pintura. O preço é o do pratinho de 12 cm.',
+      preco: 55,
+      aPartirDe: true,
+      fotos: [
+        { arquivo: 'pratinho-frase', alt: 'Pratinho de barro amarelo com borda de pontinhos rosa e a frase "O tempo é nossa morada"' },
+        { arquivo: 'pratinho-noite-estrelada', alt: 'Prato de barro com a Noite Estrelada, de Van Gogh, pintada no centro' },
+      ],
+    },
+    {
+      nome: 'Chaveiros pet',
+      descricao: 'O seu bichinho pintado à mão num chaveiro redondo.',
+      preco: 55,
+      aPartirDe: true,
+      prazo: '3 dias úteis',
+      tons: ['#D9772B', '#F6F2DF', '#5A3A2B', '#F2E3A0'],
+    },
+    {
+      nome: 'Placas decorativas',
+      descricao: 'Desenhos, flores e trechos de músicas e livros.',
+      preco: 35,
+      aPartirDe: true,
+      tons: ['#EFE6CC', '#3E77B6', '#7E9B5B', '#D9628B'],
+    },
   ],
 
   // ---------- PORTFÓLIO (peças publicadas pela Malu) ----------
@@ -49,7 +101,8 @@ window.ATELIE = {
       descricao: 'Dizem que os opostos se atraem, e nesta peça eles se uniram: o sol e a lua dividem o mesmo círculo. Disponível para encomenda.',
       tamanhoCm: 35,
       cores: 'preto, cinza, branco, amarelo e laranja',
-      ilustracao: 'sol-e-lua',
+      foto: 'sol-e-lua',
+      descricaoImagem: 'Mandala preta com um sol amarelo e laranja dentro de uma lua crescente de pontos brancos, com flores cinza em volta',
       instagram: 'https://www.instagram.com/p/DbrYZvjgBTj/',
     },
     {
@@ -76,9 +129,10 @@ window.ATELIE = {
       nome: 'Jesus Misericordioso',
       tema: 'fe',
       subtitulo: 'Para um oratório',
-      descricao: 'Feita para completar o oratório de quem encomendou, com Jesus no centro.',
+      descricao: 'Feita para completar o oratório de quem encomendou, com Jesus no centro e pérolas em volta.',
       cores: 'bege, branco, marrom, rosa e azul',
-      tons: ['#D8BE97', '#FFFCF3', '#7A4F35', '#DE8FA0', '#7FA6D6'],
+      foto: 'jesus-misericordioso',
+      descricaoImagem: 'Mandala cor de madeira crua com Jesus Misericordioso no centro, raios rosa e azul saindo do peito e pérolas aplicadas em volta',
     },
     {
       id: 'nossa-senhora',
@@ -87,7 +141,8 @@ window.ATELIE = {
       subtitulo: 'Ponto por ponto',
       descricao: 'Mandala católica com Nossa Senhora e o Menino Jesus no centro, em branco e tons de azul.',
       cores: 'branco, azuis, amarelo e verde',
-      tons: ['#F7F4EA', '#2F5C9A', '#7FA6D6', '#E8BE45', '#6E9460'],
+      foto: 'nossa-senhora',
+      descricaoImagem: 'Mandala branca com Nossa Senhora de manto azul abraçada ao Menino Jesus, folhas verdes e borda de pontos azuis e amarelos',
     },
     {
       id: 'sagrado-coracao',
@@ -96,7 +151,8 @@ window.ATELIE = {
       subtitulo: 'Um presente para a mãe',
       descricao: 'O pedido era uma mandala com Jesus do Sagrado Coração para presentear a mãe.',
       cores: 'vermelho, azul e branco',
-      tons: ['#A8322C', '#FFFCF3', '#4B7DBB', '#F1C9BE'],
+      foto: 'sagrado-coracao',
+      descricaoImagem: 'Mandala vermelha com Jesus de manto azul mostrando o Sagrado Coração, cercado de pontos brancos e pétalas azuis',
     },
     {
       id: 'espirito-santo',
@@ -106,7 +162,8 @@ window.ATELIE = {
       descricao: 'Mandala menor, feita para decorar a porta, com pingente claro.',
       tamanhoCm: 20,
       cores: 'preto, azuis e branco',
-      tons: ['#1B1D22', '#3E77B6', '#A9C8EA', '#FFFCF3'],
+      foto: 'espirito-santo',
+      descricaoImagem: 'Mandala preta com uma pomba branca de asas abertas no centro, cercada de pontos em tons de azul',
       instagram: 'https://www.instagram.com/p/DaVqZmHuBJc/',
     },
     {
@@ -117,7 +174,8 @@ window.ATELIE = {
       descricao: 'Encomenda especial inspirada em Obá, orixá feminino de religiões de matrizes africanas, associada às águas turbulentas, às cachoeiras e aos rios revoltos.',
       tamanhoCm: 28,
       cores: 'preto, rosa, amarelo, laranja e branco',
-      tons: ['#1E1C1E', '#DB5C8C', '#F2C94C', '#E98532', '#FFFCF3'],
+      foto: 'oba',
+      descricaoImagem: 'Mandala preta com Obá dançando de saia rosa e espada na mão, dentro de um anel de búzios e pontos coloridos',
       instagram: 'https://www.instagram.com/p/DXHzOonlq-Q/',
     },
     {
@@ -127,7 +185,8 @@ window.ATELIE = {
       subtitulo: 'Lembrança dos desenhos de infância',
       descricao: 'O pedido era uma borboleta rosa no fundo branco, para lembrar os desenhos que a cliente fazia quando criança.',
       cores: 'branco e tons de rosa',
-      tons: ['#FFFCF3', '#D9628B', '#EFA9BF', '#B8406B'],
+      foto: 'borboleta',
+      descricaoImagem: 'Mandala branca com uma borboleta rosa no centro e flores em tons de rosa na borda',
       instagram: 'https://www.instagram.com/p/DaLT0BJhYqp/',
     },
     {
@@ -137,7 +196,8 @@ window.ATELIE = {
       subtitulo: 'No tom do consultório',
       descricao: 'Pensada a partir de uma almofada terracota, para combinar com o consultório de quem encomendou.',
       cores: 'vermelho-alaranjado e branco',
-      tons: ['#B4492F', '#FFFCF3', '#F1C9BE'],
+      foto: 'terracota',
+      descricaoImagem: 'Mandala vermelho-alaranjada com uma flor grande desenhada só com pontos brancos',
     },
     {
       id: 'olho-grego',
@@ -146,7 +206,9 @@ window.ATELIE = {
       subtitulo: 'Meio metro de pontinhos',
       descricao: 'Uma mandala grande com o olho grego como tema.',
       tamanhoCm: 50,
-      tons: ['#1F4C8F', '#FFFCF3', '#7FB2E5', '#16233B'],
+      cores: 'preto, tons de azul e branco',
+      foto: 'olho-grego',
+      descricaoImagem: 'Mandala preta com um olho grego no centro, feito de anéis de pontos azuis e brancos',
       instagram: 'https://www.instagram.com/p/C2KsCgwuvKl/',
     },
     {

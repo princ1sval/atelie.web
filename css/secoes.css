@@ -118,26 +118,31 @@
 }
 
 /* ==========================================================================
-   NOSSA HISTÓRIA + citação
+   O ATELIÊ — a Malu com uma mandala, e a frase dela encostada na foto
    ========================================================================== */
 .historia__grade { display: grid; gap: var(--esp-7); align-items: center; }
+.historia__retrato { width: min(100%, 30rem); margin-inline: auto; }
+.historia__retrato img { width: 100%; border-radius: var(--raio-g); box-shadow: var(--sombra-suave); }
+/* cobre só o pé da foto (a esteira): rosto, mandala e cachorro ficam livres */
 .citacao {
   position: relative;
-  padding: clamp(28px, 5vw, 52px);
-  padding-right: clamp(56px, 8vw, 88px);
-  border-radius: var(--raio-g);
+  width: calc(100% - 2 * var(--esp-4));
+  margin: calc(-1 * var(--esp-5)) auto 0;
+  padding: clamp(24px, 3vw, 36px);
+  padding-right: clamp(56px, 6vw, 72px);
+  border-radius: var(--raio-m);
   background: var(--cor-marrom);
   color: var(--cor-creme-claro);
   box-shadow: var(--sombra-suave);
 }
 .citacao blockquote p {
-  max-width: 15ch;
   font-family: var(--fonte-titulo);
-  font-size: var(--fs-frase);
-  line-height: 1.18;
+  font-size: var(--fs-h3);
+  line-height: 1.25;
+  text-wrap: balance;
 }
 .citacao figcaption {
-  margin-top: var(--esp-4);
+  margin-top: var(--esp-3);
   color: var(--cor-amarelo);
   font-size: var(--fs-pequeno);
 }
@@ -152,6 +157,7 @@
 }
 @media (min-width: 900px) {
   .historia__grade { grid-template-columns: 1.1fr 0.9fr; gap: var(--esp-8); }
+  .citacao { width: 74%; margin: -14% 0 0 -12%; }
 }
 
 /* ==========================================================================
@@ -406,29 +412,54 @@
 }
 
 /* ==========================================================================
-   OUTRAS PEÇAS — cartões com preço
+   OUTRAS PEÇAS — um mural de fotos: 2 colunas no celular, 3 no computador.
+   Peça com duas fotos ocupa duas colunas, e todas as fotos ficam do mesmo tamanho.
    ========================================================================== */
-.pecas { display: grid; gap: var(--esp-4); margin-top: var(--esp-7); }
-.peca {
+.pecas {
+  --vao: clamp(14px, 2.6vw, 32px);
   display: grid;
-  grid-template-columns: 72px 1fr;
-  column-gap: var(--esp-4);
-  align-content: start;
-  padding: var(--esp-5);
-  border: 1px solid var(--cor-linha);
-  border-radius: var(--raio-m);
-  background: var(--cor-superficie);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--esp-6) var(--vao);
+  margin-top: var(--esp-7);
 }
-.peca > * { grid-column: 2; }
-.peca__desenho { grid-column: 1; grid-row: 1 / span 4; width: 72px; border-radius: 50%; }
-.peca h3 { font-size: var(--fs-destaque); }
-.peca__descricao { margin-top: var(--esp-1); color: var(--cor-texto-suave); font-size: var(--fs-pequeno); }
-.peca__preco { margin-top: var(--esp-3); color: var(--cor-musgo); font-family: var(--fonte-titulo); font-size: var(--fs-h3); line-height: 1.3; }
+.peca--larga { grid-column: span 2; }
+.peca__fotos { display: grid; gap: var(--vao); }
+.peca--larga .peca__fotos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.peca__fotos > * {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--raio-m);
+  background: var(--cor-fundo-imagem);
+  object-fit: cover;
+}
+.peca__desenho { position: relative; display: grid; place-items: center; padding: 9%; }
+.peca__desenho img { border-radius: 50%; }
+.peca h3, .peca-convite h3 { font-size: var(--fs-destaque); line-height: 1.25; }
+.peca h3 { margin-top: var(--esp-3); }
+.peca__descricao, .peca__prazo { margin-top: var(--esp-1); color: var(--cor-texto-suave); font-size: var(--fs-pequeno); line-height: 1.55; }
+.peca__preco { margin-top: var(--esp-1); color: var(--cor-musgo); font-family: var(--fonte-titulo); font-size: var(--fs-h3); line-height: 1.3; }
 .peca__preco small { color: var(--cor-texto-suave); font-family: var(--fonte-texto); }
-.peca .link-seta { min-height: 44px; }
+.peca .link-seta, .peca-convite .link-seta { min-height: 44px; }
+.peca__pelo { display: none; } /* coluna estreita: o link fica só "Pedir" */
+.peca-convite {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--esp-2);
+  padding: clamp(24px, 4vw, 40px);
+  border-radius: var(--raio-m);
+  background: var(--cor-salvia-clara);
+}
 .pecas__nota { margin-top: var(--esp-5); color: var(--cor-texto-suave); font-size: var(--fs-pequeno); }
-@media (min-width: 700px) { .pecas { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1080px) { .pecas { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 640px) {
+  .peca .link-seta { gap: 0.3em; }
+  .peca__pelo { display: inline; }
+}
+@media (min-width: 1080px) {
+  .pecas { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--esp-7) var(--vao); }
+  .peca-convite { grid-column: auto; aspect-ratio: 4 / 5; align-self: start; }
+}
 
 /* ==========================================================================
    OFICINAS
@@ -569,20 +600,22 @@
   line-height: 1.1;
 }
 .estimativa__prazo { color: var(--cor-amarelo); }
-.estimativa__resumo {
+/* o que a pessoa escolheu e, embaixo, as condições do ateliê */
+.estimativa .estimativa__resumo, .estimativa__condicoes {
   display: grid;
   gap: var(--esp-1);
-  margin: var(--esp-3) 0 var(--esp-4);
+  margin-top: var(--esp-3);
   padding: var(--esp-4) 0 0;
   border-top: 1px solid rgb(246 242 223 / 0.2);
   font-size: var(--fs-pequeno);
 }
-.estimativa__resumo li { display: flex; justify-content: space-between; gap: var(--esp-4); }
-.estimativa__resumo span:first-child { color: rgb(246 242 223 / 0.75); }
-.estimativa__resumo span:last-child { text-align: right; }
-.estimativa__enviar { --botao-fundo: var(--cor-creme-claro); --botao-texto: var(--cor-musgo); width: 100%; }
+.estimativa__condicoes { margin-bottom: var(--esp-4); }
+.estimativa__resumo li, .estimativa__condicoes div { display: flex; justify-content: space-between; gap: var(--esp-4); }
+.estimativa__resumo span:first-child, .estimativa__condicoes dt { color: rgb(246 242 223 / 0.88); }
+.estimativa__resumo span:last-child, .estimativa__condicoes dd { text-align: right; }
+.estimativa__enviar { --botao-fundo: var(--cor-creme-claro); --botao-texto: var(--cor-musgo); width: 100%; padding-inline: var(--esp-4); }
 .estimativa__enviar:hover { --botao-fundo: #FFFFFF; }
-.estimativa__nota, .estimativa__privacidade { color: rgb(246 242 223 / 0.82); font-size: 0.75rem; line-height: 1.5; }
+.estimativa__nota, .estimativa__privacidade { color: rgb(246 242 223 / 0.88); font-size: 0.75rem; line-height: 1.5; }
 .estimativa__nota { margin-top: var(--esp-2); }
 .estimativa__ok {
   margin-top: var(--esp-2);
