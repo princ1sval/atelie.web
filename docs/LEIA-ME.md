@@ -12,7 +12,7 @@ Abra `http://localhost:8000`. Para rever a abertura em câmera lenta: `http://lo
 1. Na raiz do repositório, rode `npx wrangler login` (só na primeira vez) e depois `npx wrangler deploy`.
 2. O wrangler lê o `wrangler.jsonc` e publica a pasta como arquivos estáticos, sem os itens do `.assetsignore` (docs, CLAUDE.md, configurações).
 3. O endereço é `https://malumandalas.com.br`: registrado no Registro.br, com o DNS no Cloudflare e ligado ao Worker pelos `routes` do `wrangler.jsonc`.
-4. O `worker.js` leva para lá quem chega pelo `www`, pelo endereço antigo (`atelie-web.jp-princisval.workers.dev`) ou sem https.
+4. O `worker.js` leva para lá quem chega pelo `www`, pelo endereço antigo (`atelie-web.jp-princisval.workers.dev`) ou sem https. Ele também impede que o Cloudflare coloque o script de medição de visitas dele (Web Analytics) nas páginas.
 5. Página que não existe cai na `404.html` (`not_found_handling` no `wrangler.jsonc`).
 6. Se um dia o domínio mudar, troque o endereço no `index.html` (canonical, `og:url`, `og:image`, JSON-LD), no `robots.txt`, no `sitemap.xml`, no `wrangler.jsonc` e no `worker.js`.
 
