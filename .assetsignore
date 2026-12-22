@@ -11,6 +11,7 @@ node_modules
 .gitattributes
 .assetsignore
 wrangler.jsonc
+worker.js
 
 # Documentos internos do projeto
 CLAUDE.md

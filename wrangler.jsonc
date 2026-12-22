@@ -1,11 +1,21 @@
-// Publicação no Cloudflare (Worker só com arquivos estáticos, sem build), igual ao psico-web.
+// Publicação no Cloudflare (Worker com os arquivos estáticos, sem build).
 // Publica esta pasta, MENOS o que está listado em .assetsignore (docs internos e configurações).
-// Endereço: https://atelie-web.jp-princisval.workers.dev
+// Endereço: https://malumandalas.com.br
 {
   "name": "atelie-web",
+  "main": "worker.js",
   "compatibility_date": "2026-11-01",
+  "routes": [
+    { "pattern": "malumandalas.com.br", "custom_domain": true },
+    { "pattern": "www.malumandalas.com.br", "custom_domain": true }
+  ],
+  // o endereço antigo (workers.dev) continua ligado só para levar ao novo
+  "workers_dev": true,
+  "preview_urls": false,
   "assets": {
     "directory": ".",
-    "not_found_handling": "404-page"
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/"]
   }
 }

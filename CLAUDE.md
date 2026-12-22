@@ -17,7 +17,8 @@ atelie.web/
 ├─ index.html · 404.html
 ├─ favicon.svg · favicon-32.png · apple-touch-icon.png
 ├─ robots.txt · sitemap.xml
-├─ wrangler.jsonc · .assetsignore      ← publicação no Cloudflare
+├─ wrangler.jsonc · .assetsignore      ← publicação no Cloudflare (https://malumandalas.com.br)
+├─ worker.js                           ← leva o www e o endereço antigo para o domínio
 ├─ css/  base.css (tokens, reset, tipografia, botões) · menu.css · secoes.css
 ├─ js/   abertura.js · menu.js · dados.js (catálogo) · site.js
 ├─ assets/ fonts/ · img/ (mandalas/ e pecas/ em WebP 400/800 · atelie/ · compartilhar.jpg)
