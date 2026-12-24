@@ -758,6 +758,8 @@
 .rodape__links a { text-decoration: none; transition: color var(--dur-rapida); }
 .rodape__links a:hover { color: var(--cor-marrom); }
 .rodape__credito a { color: var(--cor-texto); font-weight: var(--peso-medio); }
+.rodape__legal { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--esp-5); }
+.rodape__legal a { padding-block: var(--esp-3); margin-block: calc(-1 * var(--esp-3)); } /* fácil de tocar, sem empurrar o rodapé */
 @media (min-width: 760px) {
   .rodape__grade { grid-template-columns: 1fr auto; align-items: center; }
   .rodape__credito { text-align: right; }

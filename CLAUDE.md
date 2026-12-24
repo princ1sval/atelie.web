@@ -38,6 +38,7 @@ atelie.web/
 - Mandala e enfeite de porta **não têm preço fixo**: depende do que o cliente pedir, então o site diz "a combinar". Os prazos da Malu estão em `js/dados.js` (`prazosMandala` e `prazo` de cada peça) e na seção Dúvidas: ao mudar um, mude o outro.
 - Condições confirmadas pela Malu: Pix ou cartão, sinal de 50% para começar, frete por conta do cliente, pedido pelo WhatsApp.
 - A mensagem da encomenda (`js/site.js`, função `mensagem`) também é lida pelo painel interno do ateliê: a Malu cola a mensagem lá e os campos se preenchem. Ao mudar um rótulo, um tema ou o jeito de escrever o tamanho, mude no painel também.
+- O link **"Painel do ateliê"**, no fim do rodapé, leva ao painel interno (`painel.malumandalas.com.br`), que só abre com a senha da Malu. É discreto de propósito: não é para o cliente.
 - Peça sem foto ganha uma ilustração (`tons`) e o selo "Foto em breve". Para pôr a foto, gere `<nome>-400.webp` e `<nome>-800.webp` e preencha `foto` e `descricaoImagem` (nas outras peças, `fotos`).
 - Fotos de encomendas (pessoas, pets, homenagens, nome de cliente) e depoimentos só com autorização dos clientes. O repositório é público: sem autorização, a foto também não entra no Git. Link para o post só quando ele não mostra nem marca cliente.
 
