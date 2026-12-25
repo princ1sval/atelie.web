@@ -618,7 +618,7 @@
 .estimativa__enviar { --botao-fundo: var(--cor-creme-claro); --botao-texto: var(--cor-musgo); width: 100%; padding-inline: var(--esp-4); }
 .estimativa__enviar:hover { --botao-fundo: #FFFFFF; }
 .estimativa__nota, .estimativa__privacidade { color: rgb(246 242 223 / 0.88); font-size: 0.75rem; line-height: 1.5; }
-.estimativa__nota { margin-top: var(--esp-2); }
+.estimativa__foto { margin-top: var(--esp-2); font-size: var(--fs-pequeno); line-height: 1.5; }
 .estimativa__ok {
   margin-top: var(--esp-2);
   padding: var(--esp-3) var(--esp-4);
